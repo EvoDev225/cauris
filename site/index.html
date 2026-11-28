@@ -1186,6 +1186,7 @@ if (!RM) {
   lenis.on('scroll', ScrollTrigger.update);
   gsap.ticker.add(t => lenis.raf(t * 1000));
   gsap.ticker.lagSmoothing(0);
+  window.lenis = lenis; // utilisé par outils/capture.mjs
 }
 $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
   const id = a.getAttribute('href'); const el = id.length > 1 && $(id); if (!el) return;
