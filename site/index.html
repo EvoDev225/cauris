@@ -1,0 +1,1330 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Groupe Scolaire Les Cauris — École privée à Angré (site de démonstration)</title>
+<meta name="description" content="Site de démonstration d'une école privée fictive à Angré, Abidjan : maternelle, primaire, collège.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cellipse cx='20' cy='20' rx='13' ry='17' fill='%23FFB46B'/%3E%3Cpath d='M20 7c-3 8-3 18 0 26 3-8 3-18 0-26z' fill='%23111'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Caveat:wght@500&family=DM+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@1,6..72,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #FFFFFF;
+  --gris: #F4F4F2;
+  --ink: #111111;
+  --ink2: #6E6E6A;
+  --ink3: #8C8C88;
+  --line: #E6E6E3;
+  --acc: #FFB46B;
+  --acc-d: #B8520A;
+  --peche: #FFE6D1;
+  --ciel: #DCEEFF;
+  --lilas: #ECE6FF;
+  --pad: clamp(20px, 5vw, 80px);
+  --r: 28px;
+  --font: 'Bricolage Grotesque', system-ui, sans-serif;
+  --serif: 'Newsreader', Georgia, serif;
+  --mono: 'DM Mono', ui-monospace, monospace;
+  --ease: cubic-bezier(.22, 1, .36, 1);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+body {
+  font-family: var(--font); color: var(--ink); background: var(--bg);
+  font-size: 17px; line-height: 1.5; -webkit-font-smoothing: antialiased; overflow-x: hidden;
+}
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+::selection { background: var(--acc); color: var(--ink); }
+:focus-visible { outline: 2px solid var(--acc-d); outline-offset: 3px; border-radius: 6px; }
+
+/* ---------- Boutons, étiquettes ---------- */
+.btn {
+  display: inline-flex; align-items: center; gap: 10px; height: 52px; padding: 0 24px;
+  border-radius: 999px; font-weight: 600; font-size: 16px; white-space: nowrap;
+  transition: transform .35s var(--ease), background-color .3s, box-shadow .35s var(--ease);
+}
+.btn--noir { background: var(--ink); color: #fff; box-shadow: 0 10px 24px -12px rgba(0,0,0,.5); }
+.btn--noir:hover { transform: translateY(-2px); box-shadow: 0 16px 30px -14px rgba(0,0,0,.55); }
+.btn--noir .fleche { transition: transform .35s var(--ease); }
+.btn--noir:hover .fleche { transform: translateX(4px); }
+.btn--ligne { border: 1.5px solid var(--line); background: #fff; }
+.btn--ligne:hover { border-color: var(--ink); }
+.btn--orange { background: var(--acc); color: var(--ink); }
+.btn--orange:hover { background: #FFA552; transform: translateY(-2px); }
+.kicker { font-family: var(--mono); font-size: 13px; letter-spacing: .12em; color: var(--acc-d); text-transform: uppercase; }
+.pastille {
+  display: inline-flex; align-items: center; gap: 10px; padding: 7px 14px 7px 10px; border-radius: 999px;
+  background: var(--peche); color: #7A3A06; font-size: 14px; font-weight: 500;
+}
+.pastille__point { position: relative; width: 8px; height: 8px; border-radius: 50%; background: var(--acc-d); }
+.pastille__point::after { content: ''; position: absolute; inset: -4px; border-radius: 50%; border: 2px solid var(--acc-d); opacity: 0; animation: ping 2s var(--ease) infinite 3s; }
+@keyframes ping { 0% { transform: scale(.4); opacity: .8; } 100% { transform: scale(1.6); opacity: 0; } }
+
+/* ---------- Navigation ---------- */
+.nav {
+  position: fixed; inset: 0 0 auto; z-index: 50; height: 76px; padding: 0 var(--pad);
+  display: flex; align-items: center; justify-content: space-between; gap: 24px;
+  transition: background-color .4s, box-shadow .4s, height .4s var(--ease);
+}
+.nav.is-scrolled { background: rgba(255,255,255,.82); backdrop-filter: blur(14px) saturate(1.4); -webkit-backdrop-filter: blur(14px) saturate(1.4); box-shadow: 0 1px 0 var(--line); height: 66px; }
+.logo { display: flex; align-items: center; gap: 10px; }
+.logo svg { width: 34px; height: 34px; flex: none; transition: transform .6s var(--ease); }
+.logo:hover svg { transform: rotate(-14deg); }
+.logo__txt { display: flex; flex-direction: column; line-height: 1; }
+.logo__txt small { font-family: var(--mono); font-size: 10px; letter-spacing: .14em; color: var(--ink2); text-transform: uppercase; margin-bottom: 4px; }
+.logo__txt strong { font-size: 22px; font-weight: 700; letter-spacing: -.02em; }
+.nav__liens { display: flex; gap: 6px; list-style: none; }
+.nav__liens a { position: relative; display: block; padding: 8px 12px; font-size: 15px; font-weight: 500; color: #333; border-radius: 999px; transition: background-color .25s; }
+.nav__liens a:hover { background: var(--gris); }
+.nav__droite { display: flex; align-items: center; gap: 10px; }
+.nav__cta { height: 44px; padding: 0 20px; font-size: 15px; }
+.burger { display: none; width: 44px; height: 44px; border-radius: 50%; background: var(--gris); position: relative; }
+.burger span { position: absolute; left: 13px; right: 13px; height: 2px; background: var(--ink); border-radius: 2px; transition: transform .4s var(--ease), opacity .3s; }
+.burger span:nth-child(1) { top: 17px; } .burger span:nth-child(2) { top: 25px; }
+body.menu-ouvert .burger span:nth-child(1) { transform: translateY(4px) rotate(45deg); }
+body.menu-ouvert .burger span:nth-child(2) { transform: translateY(-4px) rotate(-45deg); }
+.menu-mobile {
+  position: fixed; inset: 0; z-index: 45; background: #fff; padding: 110px var(--pad) 40px;
+  display: flex; flex-direction: column; gap: 6px; clip-path: inset(0% 0% 100% 0%); visibility: hidden;
+}
+.menu-mobile a { font-size: 34px; font-weight: 600; letter-spacing: -.02em; padding: 6px 0; border-bottom: 1px solid var(--line); will-change: transform, opacity; }
+.menu-mobile .btn { margin-top: 24px; justify-content: center; font-size: 18px; }
+
+/* ---------- Hero ---------- */
+.hero {
+  position: relative; min-height: 100svh; padding: 110px var(--pad) 0; overflow: hidden;
+  display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr); align-items: center; gap: 2vw;
+}
+.globe { position: absolute; z-index: 0; left: max(-6vw, -90px); top: 52%; width: min(58vw, 820px); aspect-ratio: 1; transform: translateY(-50%); pointer-events: none; }
+.globe canvas { width: 100%; height: 100%; display: block; }
+.hero__texte { position: relative; z-index: 2; padding-bottom: 40px; }
+.hero__titre { margin: 26px 0 22px; font-size: clamp(54px, 7.3vw, 112px); line-height: .94; letter-spacing: -.045em; font-weight: 700; }
+.hero__titre .ligne { display: block; overflow: hidden; padding-bottom: .06em; margin-bottom: -.06em; }
+.hero__titre .ligne > span { display: inline-block; will-change: transform; }
+.hero__titre .ligne:nth-child(n+2) { color: var(--ink3); }
+.hero__sous { font-family: var(--serif); font-style: italic; font-size: clamp(19px, 1.6vw, 24px); line-height: 1.35; color: #333; max-width: 30ch; }
+.hero__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+.puces { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 30px; list-style: none; }
+.puces li { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 500; color: #333; }
+.puces svg { width: 20px; height: 20px; flex: none; }
+
+.hero__art { position: relative; z-index: 1; align-self: end; height: 100%; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 7vh; }
+.pile { position: relative; height: min(50vh, 470px); aspect-ratio: 732 / 900; }
+.pile__ombre { position: absolute; left: -12%; right: -12%; bottom: -5%; height: 12%; background: radial-gradient(closest-side, rgba(0,0,0,.24), rgba(0,0,0,0)); filter: blur(2px); }
+.pile__livres { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 20px 22px rgba(60,40,10,.18)); }
+.mat { position: absolute; left: 41%; bottom: 93.5%; width: 56%; overflow: visible; }
+.mat svg { display: block; width: 100%; height: auto; overflow: visible; }
+
+.objet { position: absolute; z-index: 1; pointer-events: none; filter: drop-shadow(0 14px 14px rgba(0,0,0,.16)) drop-shadow(0 3px 3px rgba(0,0,0,.12)); }
+.objet--crayon { width: clamp(220px, 22vw, 330px); left: -130px; bottom: 2.5%; transform: rotate(-12deg); }
+.objet--trombone { width: 54px; left: -14px; top: 47%; transform: rotate(-22deg); }
+.objet--gomme { width: clamp(84px, 7vw, 112px); right: 3.5%; top: 17%; transform: rotate(-14deg); }
+.objet--regle { width: clamp(300px, 30vw, 440px); right: -90px; bottom: 3%; transform: rotate(-7deg); }
+.objet > svg { display: block; width: 100%; height: auto; }
+
+.defiler { position: absolute; z-index: 2; left: 50%; bottom: 0; height: 13vh; display: flex; gap: 12px; align-items: flex-end; }
+.defiler__ligne { position: relative; width: 1.5px; height: 100%; background: var(--ink); transform-origin: top; overflow: hidden; }
+.defiler__goutte { position: absolute; left: -1.5px; top: 0; width: 4.5px; height: 26px; border-radius: 3px; background: var(--acc); animation: goutte 2.2s var(--ease) infinite 3.4s; opacity: 0; }
+@keyframes goutte { 0% { transform: translateY(-30px); opacity: 1; } 80% { opacity: 1; } 100% { transform: translateY(13vh); opacity: 0; } }
+.defiler span { font-family: var(--mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink2); writing-mode: vertical-rl; transform: rotate(180deg); margin-bottom: 4px; }
+
+/* état initial avant l'entrée (évite tout flash) */
+.js-intro .hero__texte > *, .js-intro .nav, .js-intro .objet, .js-intro .pile, .js-intro .mat, .js-intro .defiler { visibility: hidden; }
+
+/* ---------- Badge démo et WhatsApp ---------- */
+.badge-demo {
+  position: fixed; z-index: 60; left: 14px; bottom: 14px; display: flex; align-items: center; gap: 8px;
+  padding: 7px 12px; border-radius: 999px; background: rgba(17,17,17,.86); color: #fff;
+  font-family: var(--mono); font-size: 11px; letter-spacing: .06em; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+}
+.badge-demo i { width: 6px; height: 6px; border-radius: 50%; background: var(--acc); }
+.wa-flottant {
+  position: fixed; z-index: 60; right: 18px; bottom: 18px; width: 60px; height: 60px; border-radius: 50%;
+  background: #25D366; display: grid; place-items: center; box-shadow: 0 12px 30px -10px rgba(37,211,102,.7);
+  transform: scale(0); transition: transform .5s var(--ease);
+}
+.wa-flottant.is-visible { transform: scale(1); }
+.wa-flottant:hover { transform: scale(1.08); }
+.wa-flottant svg { width: 30px; height: 30px; }
+
+/* ---------- Sections : commun ---------- */
+.sec { position: relative; padding: clamp(88px, 11vw, 150px) var(--pad); }
+.sec--gris { background: var(--gris); }
+.wrap { max-width: 1280px; margin: 0 auto; }
+.tete { display: flex; justify-content: space-between; align-items: flex-end; gap: 28px 60px; flex-wrap: wrap; margin-bottom: clamp(40px, 5vw, 72px); }
+.tete > p { max-width: 40ch; color: var(--ink2); font-size: 18px; }
+.h2 { margin-top: 14px; font-size: clamp(38px, 5.2vw, 76px); line-height: 1; letter-spacing: -.045em; font-weight: 700; }
+.h2 .ligne { display: block; overflow: hidden; padding-bottom: .09em; margin-bottom: -.09em; }
+.h2 .ligne > span { display: inline-block; }
+.h2 .ligne:nth-child(2) { color: var(--ink3); }
+.btn--petit { height: 44px; padding: 0 18px; font-size: 15px; }
+.etoiles { display: inline-flex; gap: 5px; }
+.etoiles svg { width: 22px; height: 22px; fill: var(--acc); }
+.coches { list-style: none; display: grid; gap: 10px; margin: 24px 0 32px; }
+.coches li { display: flex; align-items: center; gap: 10px; font-weight: 500; }
+.coches svg { width: 22px; height: 22px; flex: none; }
+
+/* ---------- 2. Bande de confiance ---------- */
+.confiance { padding: 64px 0 20px; text-align: center; }
+.confiance > p { color: var(--ink2); font-size: 15px; margin: 0 var(--pad) 26px; }
+.defile { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
+.defile__piste { display: flex; width: max-content; animation: defile 40s linear infinite; }
+.defile__piste .m { display: flex; align-items: center; gap: 34px; padding-right: 34px; white-space: nowrap; font-family: var(--mono); font-size: clamp(14px, 1.3vw, 18px); letter-spacing: .12em; text-transform: uppercase; color: #8F8F8A; }
+.defile__piste .m::after { content: '✦'; color: var(--acc); font-size: .9em; }
+@keyframes defile { to { transform: translateX(-50%); } }
+
+/* ---------- 3. Témoignage ---------- */
+.temoin { max-width: 1200px; margin: 0 auto; background: var(--gris); border-radius: 36px; padding: clamp(48px, 7vw, 100px) clamp(22px, 7vw, 120px); text-align: center; }
+.temoin blockquote { max-width: 980px; margin: 26px auto 30px; font-size: clamp(23px, 3.1vw, 44px); font-weight: 600; line-height: 1.2; letter-spacing: -.025em; }
+.temoin blockquote .mot { display: inline; }
+.signature { font-family: 'Caveat', cursive; font-size: 34px; line-height: 1; color: var(--ink); }
+.temoin__role { display: block; margin-top: 8px; font-family: var(--mono); font-size: 13px; color: var(--ink2); letter-spacing: .04em; }
+
+/* ---------- 4. Ce qui inquiète les parents ---------- */
+.cartes3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.carte3 h3 { font-size: 21px; font-weight: 650; letter-spacing: -.01em; color: var(--c); }
+.carte3 p { color: var(--ink2); font-size: 16px; margin: 8px 0 22px; min-height: 4.5em; }
+.carte3__visuel { position: relative; height: 250px; border-radius: 26px; background: var(--fond); overflow: hidden; display: grid; place-items: center; }
+.carte3__visuel svg { width: 86%; height: auto; overflow: visible; }
+.c-peche { --c: #A84A08; --fond: var(--peche); }
+.c-ciel { --c: #1F5FAD; --fond: var(--ciel); }
+.c-lilas { --c: #5B3FC4; --fond: var(--lilas); }
+/* animations des cartes : en pause tant que la carte n'est pas à l'écran */
+.anim * { animation-play-state: paused !important; }
+.is-in.anim * { animation-play-state: running !important; }
+.tete-eleve { transform-box: fill-box; transform-origin: center; animation: pop .5s var(--ease) both; animation-delay: calc(var(--i) * 28ms); }
+.tete-eleve.decroche { animation: pop .5s var(--ease) both, decroche 3.2s ease-in-out 2s infinite; animation-delay: calc(var(--i) * 28ms), 2s; }
+@keyframes pop { from { transform: scale(0); opacity: 0; } }
+@keyframes decroche { 0%, 20% { fill: #A84A08; transform: translateY(0); } 50%, 80% { fill: #E9C7A8; transform: translateY(7px); } 100% { fill: #A84A08; transform: translateY(0); } }
+.courbe { stroke-dasharray: 420; stroke-dashoffset: 420; animation: trace 2.4s var(--ease) .3s forwards; }
+@keyframes trace { to { stroke-dashoffset: 0; } }
+.alerte { transform-box: fill-box; transform-origin: center; opacity: 0; animation: alerte 1.2s var(--ease) 2.3s forwards, pulse 1.8s ease-in-out 3.5s infinite; }
+@keyframes alerte { from { opacity: 0; transform: scale(.4); } to { opacity: 1; transform: scale(1); } }
+@keyframes pulse { 50% { transform: scale(1.12); } }
+.aiguille { transform-box: view-box; transform-origin: 70px 90px; }
+.aiguille--min { animation: tour 1.4s linear infinite; }
+.aiguille--h { animation: tour 16s linear infinite; }
+@keyframes tour { to { transform: rotate(360deg); } }
+.voiture { animation: bouchon 5s ease-in-out infinite; animation-delay: calc(var(--i) * -.35s); }
+@keyframes bouchon { 0% { transform: translateX(0); } 30% { transform: translateX(14px); } 55% { transform: translateX(14px); } 85%, 100% { transform: translateX(26px); } }
+
+/* ---------- 5. Notre réponse (bento) ---------- */
+.bento { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 20px; }
+.tuile { position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; gap: 26px; min-height: 320px; padding: 30px; border-radius: 30px; background: var(--gris); }
+.tuile h3 { font-size: clamp(22px, 2vw, 27px); line-height: 1.1; letter-spacing: -.025em; font-weight: 650; }
+.tuile p { margin-top: 10px; color: #55554F; font-size: 15.5px; max-width: 36ch; }
+.tuile--effectif { grid-row: span 2; background: var(--peche); }
+.tuile--carnet { grid-column: span 2; background: var(--ciel); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); align-items: center; gap: 30px; }
+.tuile--activites { background: var(--lilas); }
+.vingt-cinq { font-size: clamp(120px, 13vw, 210px); font-weight: 800; line-height: .78; letter-spacing: -.07em; color: var(--ink); }
+.vingt-cinq small { font-size: .2em; letter-spacing: -.01em; font-weight: 600; color: #A84A08; margin-left: .2em; }
+.bancs { display: grid; grid-template-columns: repeat(5, 40px); gap: 14px 12px; }
+.bancs i { width: 40px; height: 24px; border-radius: 8px; background: rgba(168,74,8,.16); position: relative; }
+.bancs i::after { content: ''; position: absolute; left: 13px; top: -10px; width: 14px; height: 14px; border-radius: 50%; background: #A84A08; transform: scale(0); transition: transform .5s var(--ease); transition-delay: calc(var(--i) * 45ms + .3s); }
+.is-in .bancs i::after { transform: scale(1); }
+.chat { background: #fff; border-radius: 24px; padding: 16px; box-shadow: 0 24px 50px -24px rgba(31,95,173,.45); display: flex; flex-direction: column; gap: 9px; }
+.chat__tete { display: flex; align-items: center; gap: 10px; padding-bottom: 10px; border-bottom: 1px solid var(--line); margin-bottom: 4px; }
+.chat__tete svg { width: 34px; height: 34px; }
+.chat__tete strong { display: block; font-size: 14.5px; }
+.chat__tete small { font-size: 12px; color: #2E9E5B; }
+.bulle { max-width: 86%; padding: 10px 14px; border-radius: 18px; font-size: 14.5px; line-height: 1.35; opacity: 0; transform: translateY(12px) scale(.96); transition: opacity .5s var(--ease), transform .6s var(--ease); transition-delay: calc(var(--i) * .9s + .3s); }
+.bulle--ecole { background: var(--gris); border-bottom-left-radius: 6px; transform-origin: left bottom; }
+.bulle--parent { background: #FFE6D1; margin-left: auto; border-bottom-right-radius: 6px; transform-origin: right bottom; }
+.is-in .bulle { opacity: 1; transform: none; }
+.route { width: 100%; height: auto; overflow: visible; }
+.route__tirets { stroke-dasharray: 16 14; animation: route 1s linear infinite; }
+@keyframes route { to { stroke-dashoffset: -30; } }
+.car-scolaire { animation: cahot .5s ease-in-out infinite alternate; }
+@keyframes cahot { to { transform: translateY(-2px); } }
+.arrets { display: flex; flex-wrap: wrap; gap: 6px; }
+.arrets span { padding: 5px 10px; border-radius: 999px; background: #fff; font-size: 13px; font-weight: 500; }
+.activites { position: relative; height: 120px; }
+.activites svg { position: absolute; }
+.ballon { left: 4%; bottom: 0; width: 62px; animation: rebond 1.1s cubic-bezier(.5, 0, .5, 1) infinite alternate; }
+@keyframes rebond { from { transform: translateY(0) rotate(0); } to { transform: translateY(-44px) rotate(140deg); } }
+.engrenage { left: 40%; top: 8px; width: 74px; animation: tour 7s linear infinite; }
+.hello { right: 2%; top: 0; width: 104px; animation: flotte 3s ease-in-out infinite; }
+@keyframes flotte { 50% { transform: translateY(-10px) rotate(-3deg); } }
+
+/* ---------- 6. Cycles ---------- */
+.cycle { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(40px, 7vw, 110px); align-items: center; }
+.cycle + .cycle { margin-top: clamp(90px, 11vw, 160px); }
+.cycle:nth-child(even) .cycle__media { order: 2; }
+.cycle__media { position: relative; }
+.cycle__photo { border-radius: 34px; overflow: hidden; aspect-ratio: 5 / 5.6; background: var(--gris); }
+.cycle__photo img { width: 100%; height: 100%; object-fit: cover; transform-origin: center; }
+.cycle__carte { position: absolute; z-index: 2; right: -30px; bottom: -34px; width: min(330px, 78%); padding: 20px 22px; border-radius: 24px; background: #fff; box-shadow: 0 34px 70px -24px rgba(0,0,0,.3), 0 0 0 1px rgba(0,0,0,.04); }
+.cycle:nth-child(even) .cycle__carte { right: auto; left: -30px; }
+.carte-tete { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+.carte-tete strong { font-size: 15px; font-weight: 650; }
+.carte-tete span { font-family: var(--mono); font-size: 11px; letter-spacing: .08em; color: #2E9E5B; background: #E5F6EC; padding: 3px 8px; border-radius: 999px; }
+.horaire { display: grid; grid-template-columns: 62px 1fr; gap: 10px; align-items: center; padding: 6px 0; font-size: 14.5px; border-top: 1px dashed var(--line); }
+.horaire:first-of-type { border-top: 0; }
+.horaire b { font-family: var(--mono); font-weight: 500; font-size: 12.5px; color: var(--acc-d); }
+.note { display: grid; grid-template-columns: 1fr 88px 44px; gap: 12px; align-items: center; padding: 6px 0; font-size: 14.5px; }
+.note__barre { height: 7px; border-radius: 9px; background: var(--gris); overflow: hidden; }
+.note__barre i { display: block; height: 100%; border-radius: 9px; background: var(--acc); transform-origin: left; }
+.note b { font-family: var(--mono); font-weight: 500; font-size: 13px; text-align: right; }
+.moyenne { display: flex; justify-content: space-between; align-items: baseline; margin-top: 10px; padding-top: 12px; border-top: 1px solid var(--line); font-weight: 650; }
+.moyenne b { font-size: 26px; letter-spacing: -.03em; }
+.resultat { display: flex; align-items: center; gap: 18px; }
+.anneau { position: relative; width: 112px; height: 112px; flex: none; }
+.anneau svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+.anneau b { position: absolute; inset: 0; display: grid; place-items: center; font-size: 28px; letter-spacing: -.04em; }
+.resultat p { font-size: 15px; color: var(--ink2); }
+.resultat p strong { display: block; color: var(--ink); font-size: 18px; }
+.cycle__nom { font-size: clamp(46px, 5.6vw, 84px); font-weight: 700; letter-spacing: -.05em; line-height: .95; }
+.cycle__niv { display: block; margin: 14px 0 20px; font-family: var(--mono); font-size: 13px; letter-spacing: .06em; color: var(--acc-d); }
+.cycle__texte > p { font-size: 18px; color: #4A4A45; max-width: 46ch; }
+
+/* ---------- 7. Classes et places ---------- */
+.filtres { position: relative; display: inline-flex; flex-wrap: wrap; gap: 2px; padding: 5px; border-radius: 999px; background: #fff; box-shadow: 0 1px 0 rgba(0,0,0,.04); }
+.filtres__fond { position: absolute; top: 5px; bottom: 5px; left: 5px; width: 0; border-radius: 999px; background: var(--ink); transition: left .55s var(--ease), width .55s var(--ease), top .55s var(--ease); }
+.filtre { position: relative; z-index: 1; padding: 10px 18px; border-radius: 999px; font-size: 15px; font-weight: 500; transition: color .35s; }
+.filtre.is-on { color: #fff; }
+.grille-classes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 32px; }
+.classe { display: flex; flex-direction: column; gap: 14px; padding: 22px; border-radius: 26px; background: #fff; transition: transform .45s var(--ease), box-shadow .45s var(--ease); }
+.classe:hover { transform: translateY(-4px); box-shadow: 0 24px 40px -26px rgba(0,0,0,.35); }
+.classe__haut { display: flex; justify-content: space-between; align-items: flex-start; }
+.classe__court { display: grid; place-items: center; width: 54px; height: 54px; border-radius: 17px; font-weight: 700; font-size: 18px; letter-spacing: -.02em; }
+.cy-maternelle .classe__court { background: var(--peche); color: #A84A08; }
+.cy-primaire .classe__court { background: var(--ciel); color: #1F5FAD; }
+.cy-college .classe__court { background: var(--lilas); color: #5B3FC4; }
+.classe__cycle { font-family: var(--mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink2); }
+.classe h3 { font-size: 18px; font-weight: 650; letter-spacing: -.01em; }
+.classe__info { margin-top: 2px; font-size: 14px; color: var(--ink2); }
+.places { display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 7px; }
+.places strong { font-weight: 650; }
+.places strong.urgent { color: var(--acc-d); }
+.places span { color: var(--ink2); }
+.jauge { height: 8px; border-radius: 9px; background: var(--gris); overflow: hidden; }
+.jauge i { display: block; height: 100%; border-radius: 9px; background: var(--ink); transform-origin: left; }
+.jauge i.urgent { background: var(--acc); }
+.classe__frais { font-family: var(--mono); font-size: 11.5px; letter-spacing: .04em; color: var(--ink2); }
+.classe .btn { justify-content: center; margin-top: auto; }
+.classe.complet .jauge i { background: #CFCFCB; }
+
+/* ---------- 8. Calendrier ---------- */
+.cal-grille { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); gap: 28px; align-items: start; }
+.cal { padding: 26px; border-radius: 32px; background: var(--gris); }
+.cal__tete { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
+.cal__tete h3 { font-size: 26px; font-weight: 650; letter-spacing: -.02em; text-transform: capitalize; }
+.cal__nav { display: flex; gap: 8px; }
+.cal__nav button { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: #fff; transition: background-color .25s, opacity .25s; }
+.cal__nav button:hover:not(:disabled) { background: var(--ink); color: #fff; }
+.cal__nav button:disabled { opacity: .35; cursor: default; }
+.cal__sem, .cal__jours { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
+.cal__sem span { text-align: center; font-family: var(--mono); font-size: 12px; color: var(--ink2); padding-bottom: 8px; }
+.cal__fenetre { overflow: hidden; }
+.jour { position: relative; aspect-ratio: 1; display: grid; place-items: center; border-radius: 14px; font-size: 15.5px; color: #55554F; }
+.jour--vac { background: rgba(242,201,76,.28); }
+.jour--evt { background: #fff; color: var(--ink); font-weight: 650; cursor: pointer; transition: transform .3s var(--ease), background-color .3s; }
+.jour--evt:hover { transform: scale(1.06); }
+.jour.is-sel { background: var(--ink); color: #fff; }
+.jour__pts { position: absolute; bottom: 6px; left: 0; right: 0; display: flex; justify-content: center; gap: 3px; }
+.jour__pts i { width: 6px; height: 6px; border-radius: 50%; }
+.cal__legende { margin-top: 14px; font-size: 13px; color: var(--ink2); display: flex; align-items: center; gap: 8px; }
+.cal__legende i { width: 14px; height: 14px; border-radius: 5px; background: rgba(242,201,76,.5); }
+.cal-filtres { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+.cal-filtre { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; border: 1.5px solid var(--line); font-size: 14px; font-weight: 500; transition: border-color .25s, background-color .25s, color .25s; }
+.cal-filtre i { width: 8px; height: 8px; border-radius: 50%; }
+.cal-filtre.is-on { background: var(--ink); border-color: var(--ink); color: #fff; }
+.evts__titre { font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink2); margin-bottom: 12px; }
+.evts { display: flex; flex-direction: column; gap: 10px; }
+.evt { display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; gap: 16px; align-items: center; padding: 14px 16px; border-radius: 22px; background: #fff; border: 1.5px solid var(--line); cursor: pointer; transition: border-color .3s, box-shadow .3s, transform .3s var(--ease); }
+.evt:hover { border-color: #C9C9C4; }
+.evt.is-sel { border-color: var(--ink); box-shadow: 0 18px 34px -22px rgba(0,0,0,.4); transform: translateX(4px); }
+.evt__date { text-align: center; padding: 8px 0; border-radius: 16px; background: var(--gris); }
+.evt__date b { display: block; font-size: 26px; line-height: 1; letter-spacing: -.03em; }
+.evt__date span { font-family: var(--mono); font-size: 11.5px; text-transform: uppercase; color: var(--ink2); }
+.evt__type { display: inline-flex; align-items: center; gap: 6px; font-family: var(--mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink2); }
+.evt__type i { width: 7px; height: 7px; border-radius: 50%; }
+.evt h4 { font-size: 16.5px; font-weight: 650; margin: 3px 0 2px; }
+.evt p { font-size: 14px; color: var(--ink2); }
+.evt__rappel { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: var(--gris); transition: background-color .25s, color .25s; }
+.evt__rappel:hover { background: #25D366; color: #fff; }
+.evts__vide { padding: 26px; border-radius: 22px; border: 1.5px dashed var(--line); color: var(--ink2); text-align: center; }
+
+/* ---------- 9. Chiffres ---------- */
+.chiffres { background: var(--ink); color: #fff; }
+.chiffres__grille { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; }
+.chiffre { padding-top: 24px; border-top: 1px solid #2E2E2C; }
+.chiffre b { display: block; font-size: clamp(56px, 7vw, 112px); font-weight: 700; line-height: 1; letter-spacing: -.055em; }
+.chiffre b em { font-style: normal; color: var(--acc); }
+.chiffre > span { display: block; margin-top: 10px; color: #A9A9A4; font-size: 16px; }
+.chiffres__note { margin-top: 42px; font-family: var(--mono); font-size: 12px; color: #77776F; letter-spacing: .05em; }
+
+/* ---------- 10. Vie scolaire ---------- */
+.galerie { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: clamp(180px, 17vw, 260px); grid-auto-flow: dense; gap: 14px; }
+.ph { position: relative; overflow: hidden; border-radius: 26px; background: var(--gris); }
+.ph--large { grid-column: span 2; }
+.ph--haute { grid-row: span 2; }
+.ph img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease); }
+.ph:hover img { transform: scale(1.06); }
+.ph figcaption { position: absolute; left: 14px; bottom: 14px; padding: 7px 13px; border-radius: 999px; background: rgba(255,255,255,.93); font-size: 13.5px; font-weight: 500; backdrop-filter: blur(6px); }
+
+/* ---------- 11. Avis ---------- */
+.avis-grille { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 50px; align-items: center; }
+.avis-note b { display: block; font-size: clamp(96px, 10vw, 150px); font-weight: 800; line-height: .85; letter-spacing: -.06em; margin: 12px 0 14px; }
+.avis-note p { margin-top: 10px; color: var(--ink2); font-size: 15px; }
+.avis-piste-wrap { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.avis-piste { display: flex; gap: 16px; width: max-content; padding: 4px 0; animation: defile 55s linear infinite; }
+.avis-piste-wrap:hover .avis-piste { animation-play-state: paused; }
+.avis-carte { width: 340px; flex: none; display: flex; flex-direction: column; justify-content: space-between; gap: 22px; padding: 26px; border-radius: 26px; background: #fff; }
+.avis-carte .etoiles svg { width: 17px; height: 17px; }
+.avis-carte p { font-size: 17.5px; font-weight: 500; line-height: 1.45; letter-spacing: -.01em; margin-top: 12px; }
+.auteur { display: flex; align-items: center; gap: 12px; }
+.auteur i { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; font-style: normal; font-weight: 650; }
+.auteur strong { display: block; font-size: 15px; }
+.auteur small { font-family: var(--mono); font-size: 11.5px; color: var(--ink2); }
+
+/* ---------- 12. Inscription ---------- */
+.insc { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(40px, 6vw, 96px); align-items: start; }
+.etapes { position: relative; margin: 40px 0 36px; }
+.etapes ol { list-style: none; }
+.etapes__ligne { position: absolute; left: 21px; top: 22px; bottom: 50px; width: 2px; background: var(--line); }
+.etapes__ligne i { position: absolute; inset: 0; background: var(--acc); transform-origin: top; }
+.etape { position: relative; display: grid; grid-template-columns: 44px 1fr; gap: 18px; padding-bottom: 26px; }
+.etape__num { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: #fff; border: 1.5px solid var(--line); font-family: var(--mono); font-size: 14px; transition: background-color .4s, border-color .4s; }
+.etape.is-on .etape__num { background: var(--acc); border-color: var(--acc); }
+.etape h3 { font-size: 19px; font-weight: 650; margin-top: 9px; }
+.etape p { color: var(--ink2); font-size: 15.5px; }
+.insc__photo { position: relative; border-radius: 28px; overflow: hidden; aspect-ratio: 16 / 10; }
+.insc__photo img { width: 100%; height: 100%; object-fit: cover; }
+.insc__photo span { position: absolute; left: 14px; bottom: 14px; right: 14px; display: inline-flex; align-items: center; gap: 8px; width: fit-content; padding: 8px 14px; border-radius: 999px; background: #fff; font-size: 14px; font-weight: 500; }
+.form-carte { padding: clamp(24px, 3.4vw, 40px); border-radius: 32px; background: var(--gris); }
+.form-carte h3 { font-size: 27px; font-weight: 650; letter-spacing: -.02em; margin-bottom: 20px; }
+.champs { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.champ { position: relative; }
+.champ--plein { grid-column: 1 / -1; }
+.champ input, .champ select, .champ textarea { width: 100%; padding: 25px 16px 9px; border: 1.5px solid transparent; border-radius: 16px; background: #fff; font: inherit; font-size: 16px; color: var(--ink); outline: none; appearance: none; -webkit-appearance: none; transition: border-color .25s, box-shadow .25s; }
+.champ textarea { resize: none; height: 108px; }
+.champ select { cursor: pointer; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23111' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 16px center; }
+.champ input:focus, .champ select:focus, .champ textarea:focus { border-color: var(--ink); box-shadow: 0 0 0 4px rgba(17,17,17,.06); }
+.champ label { position: absolute; left: 17px; top: 17px; color: var(--ink2); font-size: 16px; pointer-events: none; transition: all .25s var(--ease); }
+.champ input:focus + label, .champ input:not(:placeholder-shown) + label,
+.champ textarea:focus + label, .champ textarea:not(:placeholder-shown) + label,
+.champ select + label { top: 7px; font-size: 12px; }
+.form-carte .btn { width: 100%; justify-content: center; height: 56px; margin-top: 14px; font-size: 17px; }
+.form-note { margin-top: 12px; text-align: center; font-size: 13.5px; color: var(--ink2); }
+.contacts { display: grid; gap: 12px; margin-top: 24px; }
+.contacts a, .contacts div { display: flex; align-items: center; gap: 14px; font-size: 15.5px; }
+.contacts i { display: grid; place-items: center; width: 42px; height: 42px; flex: none; border-radius: 50%; background: var(--gris); }
+
+/* ---------- 13. FAQ ---------- */
+.faq-grille { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: clamp(40px, 6vw, 90px); align-items: start; }
+.faq-grille > div:first-child p { margin: 22px 0 24px; color: var(--ink2); font-size: 17px; }
+.q { margin-bottom: 10px; border-radius: 22px; background: #fff; }
+.q__btn { display: flex; justify-content: space-between; align-items: center; gap: 20px; width: 100%; padding: 22px 24px; text-align: left; font-size: 17.5px; font-weight: 600; letter-spacing: -.01em; }
+.q__plus { position: relative; width: 34px; height: 34px; flex: none; border-radius: 50%; background: var(--gris); transition: transform .5s var(--ease), background-color .3s; }
+.q__plus::before, .q__plus::after { content: ''; position: absolute; left: 11px; right: 11px; top: 16px; height: 2px; border-radius: 2px; background: var(--ink); }
+.q__plus::after { transform: rotate(90deg); }
+.q.is-open .q__plus { transform: rotate(135deg); background: var(--acc); }
+.q__rep { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .55s var(--ease); }
+.q.is-open .q__rep { grid-template-rows: 1fr; }
+.q__rep > div { overflow: hidden; }
+.q__rep p { padding: 0 24px 22px; color: #55554F; font-size: 16px; max-width: 62ch; }
+
+/* ---------- 14. CTA final et footer ---------- */
+.final { position: relative; overflow: hidden; text-align: center; padding: clamp(130px, 15vw, 210px) var(--pad); }
+.final .h2 { font-size: clamp(42px, 6.2vw, 96px); }
+.final p { max-width: 44ch; margin: 22px auto 34px; color: var(--ink2); font-size: 18px; }
+.flotte { position: absolute; width: clamp(100px, 12vw, 190px); aspect-ratio: 1; border-radius: 22px; overflow: hidden; box-shadow: 0 26px 50px -22px rgba(0,0,0,.4); }
+.flotte img { width: 100%; height: 100%; object-fit: cover; }
+.flotte:nth-of-type(1) { left: 3%; top: 6%; rotate: -8deg; }
+.flotte:nth-of-type(2) { right: 4%; top: 4%; rotate: 7deg; }
+.flotte:nth-of-type(3) { left: 8%; bottom: 6%; rotate: 6deg; }
+.flotte:nth-of-type(4) { right: 4%; bottom: 10%; rotate: -6deg; }
+.final__texte { position: relative; z-index: 1; }
+.pied { position: relative; overflow: hidden; padding: 80px var(--pad) 28px; border-radius: 40px 40px 0 0; background: var(--ink); color: #fff; }
+.pied__haut { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.8fr); gap: 50px; }
+.pied__haut > div:first-child p { font-size: clamp(24px, 2.4vw, 34px); font-weight: 600; letter-spacing: -.025em; line-height: 1.15; max-width: 18ch; }
+.pied__contact { display: grid; gap: 6px; margin-top: 26px; color: #BDBDB8; font-size: 15px; }
+.pied__contact a:hover { color: var(--acc); }
+.pied__cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.pied__cols h4 { font-family: var(--mono); font-size: 12px; font-weight: 400; letter-spacing: .1em; text-transform: uppercase; color: #8A8A84; margin-bottom: 16px; }
+.pied__cols a { display: block; padding: 5px 0; font-size: 16px; color: #E8E8E4; transition: color .25s, transform .3s var(--ease); }
+.pied__cols a:hover { color: var(--acc); transform: translateX(4px); }
+.pied__mot { display: flex; justify-content: center; margin: 70px 0 34px; overflow: hidden; font-size: clamp(64px, 17vw, 270px); font-weight: 800; line-height: .82; letter-spacing: -.06em; white-space: nowrap; }
+.pied__mot span { display: inline-block; }
+.pied__mot .espace { width: .25em; }
+.pied__bas { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; padding-top: 22px; border-top: 1px solid #2A2A28; font-family: var(--mono); font-size: 12px; color: #8A8A84; padding-left: 190px; }
+
+/* ---------- Sections : responsive ---------- */
+@media (max-width: 1080px) {
+  .grille-classes { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .bento { grid-template-columns: 1fr 1fr; }
+  .tuile--effectif { grid-row: span 1; }
+  .tuile--carnet { grid-column: span 2; }
+  .avis-grille { grid-template-columns: 1fr; gap: 30px; }
+  .cal-grille { grid-template-columns: minmax(0, 1fr); }
+  .cal-grille > * { min-width: 0; }
+  .jour { aspect-ratio: auto; height: 54px; }
+}
+@media (max-width: 820px) {
+  .tete > p { font-size: 16.5px; }
+  .confiance { padding-top: 40px; }
+  .temoin { border-radius: 28px; }
+  .cartes3 { grid-template-columns: 1fr; }
+  .carte3 p { min-height: 0; }
+  .carte3__visuel { height: 210px; }
+  .bento { grid-template-columns: 1fr; }
+  .tuile--carnet { grid-column: auto; grid-template-columns: 1fr; }
+  .tuile { min-height: 0; padding: 26px; }
+  .vingt-cinq { font-size: 130px; }
+  .cycle { grid-template-columns: 1fr; gap: 56px; }
+  .cycle:nth-child(even) .cycle__media { order: 0; }
+  .cycle__photo { aspect-ratio: 4 / 3.6; border-radius: 26px; }
+  .cycle__carte, .cycle:nth-child(even) .cycle__carte { position: relative; inset: auto; width: min(320px, 88%); margin: -64px 12px 0 auto; }
+  .cycle:nth-child(even) .cycle__carte { margin: -64px auto 0 12px; }
+  .cycle { gap: 36px; }
+  .grille-classes { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; margin: 26px calc(-1 * var(--pad)) 0; padding: 4px var(--pad) 10px; scrollbar-width: none; }
+  .grille-classes::-webkit-scrollbar { display: none; }
+  .classe { flex: 0 0 78%; scroll-snap-align: center; }
+  .filtre { padding: 9px 14px; font-size: 14px; }
+  .cal { padding: 18px; border-radius: 26px; }
+  .jour { border-radius: 10px; font-size: 14px; }
+  .jour__pts { bottom: 4px; }
+  .jour__pts i { width: 5px; height: 5px; }
+  .evt { grid-template-columns: 56px minmax(0, 1fr) auto; gap: 12px; padding: 12px; }
+  .cal-filtres { flex-wrap: nowrap; overflow-x: auto; margin: 0 calc(-1 * var(--pad)) 16px; padding: 2px var(--pad); scrollbar-width: none; }
+  .cal-filtres::-webkit-scrollbar { display: none; }
+  .cal-filtre { flex: none; }
+  .evt__date b { font-size: 22px; }
+  .chiffres__grille { grid-template-columns: 1fr 1fr; gap: 34px 18px; }
+  .galerie { grid-template-columns: 1fr 1fr; grid-auto-rows: 150px; gap: 10px; }
+  .ph { border-radius: 18px; }
+  .ph figcaption { left: 8px; bottom: 8px; right: 8px; width: fit-content; font-size: 12px; padding: 5px 10px; }
+  .avis-carte { width: 290px; }
+  .insc { grid-template-columns: 1fr; }
+  .champs { grid-template-columns: 1fr; }
+  .faq-grille { grid-template-columns: 1fr; gap: 30px; }
+  .q__btn { padding: 18px; font-size: 16.5px; }
+  .q__rep p { padding: 0 18px 18px; }
+  .flotte { width: 92px; border-radius: 16px; }
+  .flotte:nth-of-type(1) { left: 4%; top: 4%; }
+  .flotte:nth-of-type(2) { right: 4%; top: 6%; }
+  .flotte:nth-of-type(3) { left: 6%; bottom: 4%; }
+  .flotte:nth-of-type(4) { right: 5%; bottom: 6%; }
+  .final { padding: 170px var(--pad); }
+  .pied { border-radius: 28px 28px 0 0; padding-top: 60px; }
+  .pied__haut { grid-template-columns: 1fr; gap: 40px; }
+  .pied__cols { grid-template-columns: 1fr 1fr; }
+  .pied__bas { padding-left: 0; padding-bottom: 50px; }
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1080px) {
+  .nav__liens { display: none; }
+  .burger { display: block; }
+}
+@media (max-width: 820px) {
+  .nav { height: 64px; }
+  .nav.is-scrolled { height: 60px; }
+  .nav__cta { display: none; }
+  .logo__txt strong { font-size: 20px; }
+  .hero { grid-template-columns: 1fr; align-items: start; padding-top: 88px; gap: 0; min-height: auto; }
+  .hero__texte { padding-bottom: 0; }
+  .hero__titre { margin: 18px 0 14px; font-size: clamp(48px, 14.5vw, 76px); }
+  .hero__sous { font-size: 19px; }
+  .hero__actions { margin-top: 22px; }
+  .hero__actions .btn { flex: 1 1 auto; justify-content: center; height: 52px; }
+  .hero__actions .btn--ligne { display: none; }
+  .puces { margin-top: 18px; gap: 6px 16px; }
+  .puces li { font-size: 14px; }
+  .globe { left: -30vw; top: 30%; width: 130vw; opacity: .9; }
+  .hero__art { height: auto; padding: 128px 0 22px; }
+  .pile { height: min(25vh, 230px); }
+  .objet--gomme, .objet--regle { display: none; }
+  .objet--crayon { width: 190px; left: auto; right: -50px; bottom: 6%; transform: rotate(-30deg); }
+  .objet--trombone { width: 48px; left: auto; right: 6%; top: 76px; }
+  .defiler { height: 56px; }
+  .defiler span { display: none; }
+}
+@media (max-width: 380px) {
+  .hero__actions .btn { padding: 0 18px; font-size: 15px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+}
+</style>
+</head>
+<body class="js-intro">
+
+<header class="nav" id="nav"></header>
+<nav class="menu-mobile" id="menu-mobile" aria-label="Menu"></nav>
+
+<main>
+  <section class="hero" id="hero" aria-label="Accueil">
+    <div class="globe" aria-hidden="true"><canvas id="globe"></canvas></div>
+    <div class="hero__texte" id="hero-texte"></div>
+    <div class="hero__art" aria-hidden="true">
+      <div class="pile" id="pile">
+        <div class="pile__ombre"></div>
+        <img class="pile__livres" src="images/livres-pile.png" alt="" width="732" height="900" fetchpriority="high">
+        <div class="mat" id="mat">
+          <svg viewBox="0 0 320 420" id="drapeau">
+            <defs>
+              <linearGradient id="g-mat" x1="0" x2="1"><stop offset="0" stop-color="#8E8E8A"/><stop offset=".45" stop-color="#F2F2EF"/><stop offset="1" stop-color="#7B7B77"/></linearGradient>
+              <radialGradient id="g-boule" cx=".35" cy=".35"><stop offset="0" stop-color="#FFE2BF"/><stop offset=".6" stop-color="#F0A24E"/><stop offset="1" stop-color="#B8520A"/></radialGradient>
+            </defs>
+            <g id="drapeau-tissu"></g>
+            <rect id="mat-tige" x="8" y="18" width="7" height="402" rx="3" fill="url(#g-mat)"/>
+            <circle id="mat-boule" cx="11.5" cy="14" r="8" fill="url(#g-boule)"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- objets d'écolier posés dans les coins (dessinés en SVG) -->
+    <div class="objet objet--crayon" aria-hidden="true">
+      <svg viewBox="0 0 400 48">
+        <defs>
+          <linearGradient id="g-crayon" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD66B"/><stop offset=".33" stop-color="#FFC43D"/><stop offset=".34" stop-color="#F2AE12"/><stop offset=".66" stop-color="#E9A20C"/><stop offset=".67" stop-color="#D68F00"/><stop offset="1" stop-color="#C98400"/></linearGradient>
+          <linearGradient id="g-virole" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4F4F1"/><stop offset=".5" stop-color="#A7A7A2"/><stop offset="1" stop-color="#D9D9D5"/></linearGradient>
+          <linearGradient id="g-gomme-c" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFB3B8"/><stop offset="1" stop-color="#E77E8A"/></linearGradient>
+          <linearGradient id="g-bois" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7DDB7"/><stop offset="1" stop-color="#D9B27C"/></linearGradient>
+        </defs>
+        <rect x="6" y="6" width="44" height="36" rx="9" fill="url(#g-gomme-c)"/>
+        <rect x="40" y="5" width="36" height="38" rx="3" fill="url(#g-virole)"/>
+        <path d="M48 5v38M56 5v38M64 5v38" stroke="#8E8E89" stroke-width="1.4" opacity=".6"/>
+        <rect x="74" y="6" width="246" height="36" fill="url(#g-crayon)"/>
+        <path d="M320 6 L384 24 L320 42 Z" fill="url(#g-bois)"/>
+        <path d="M368 19.5 L394 24 L368 28.5 Z" fill="#2B2B2B"/>
+      </svg>
+    </div>
+    <div class="objet objet--trombone" aria-hidden="true">
+      <svg viewBox="0 0 60 150"><path d="M38 40 V118 a12 12 0 0 1 -24 0 V28 a18 18 0 0 1 36 0 V112 a6 6 0 0 1 -12 0 V44" fill="none" stroke="#B9BCC2" stroke-width="5.5" stroke-linecap="round"/><path d="M38 40 V118 a12 12 0 0 1 -24 0 V28 a18 18 0 0 1 36 0 V112" fill="none" stroke="#F1F2F4" stroke-width="1.6" stroke-linecap="round" opacity=".9" transform="translate(-1.2 -1)"/></svg>
+    </div>
+    <div class="objet objet--gomme" aria-hidden="true">
+      <svg viewBox="0 0 140 70">
+        <rect x="4" y="8" width="132" height="54" rx="10" fill="#F7F7F4"/>
+        <path d="M58 8 H126 a10 10 0 0 1 10 10 V52 a10 10 0 0 1 -10 10 H58 Z" fill="#5C8DF6"/>
+        <path d="M58 8 H126 a10 10 0 0 1 10 10 V20 H58 Z" fill="#87ABFF"/>
+        <rect x="4" y="8" width="132" height="54" rx="10" fill="none" stroke="rgba(0,0,0,.07)"/>
+        <path d="M70 46 h50" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+      </svg>
+    </div>
+    <div class="objet objet--regle" aria-hidden="true">
+      <svg viewBox="0 0 500 70" id="regle">
+        <defs><linearGradient id="g-regle" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE9C7" stop-opacity=".95"/><stop offset="1" stop-color="#FFD39A" stop-opacity=".95"/></linearGradient></defs>
+        <rect x="2" y="4" width="496" height="62" rx="6" fill="url(#g-regle)" stroke="rgba(184,82,10,.25)"/>
+        <g id="regle-graduations" stroke="#9A5A1A" stroke-width="1.2"></g>
+      </svg>
+    </div>
+
+    <div class="defiler" aria-hidden="true"><div class="defiler__ligne"><i class="defiler__goutte"></i></div><span id="defiler-txt"></span></div>
+  </section>
+
+  <section class="confiance" id="confiance" aria-label="Matières enseignées"></section>
+  <section class="sec" id="temoignage" aria-label="Témoignage"></section>
+  <section class="sec" id="problemes" style="padding-top:0"></section>
+  <section class="sec" id="reponse" style="padding-top:0"></section>
+  <section class="sec" id="cycles"></section>
+  <section class="sec sec--gris" id="classes"></section>
+  <section class="sec" id="calendrier"></section>
+  <section class="sec chiffres" id="chiffres" aria-label="Chiffres clés"></section>
+  <section class="sec" id="vie"></section>
+  <section class="sec sec--gris" id="avis"></section>
+  <section class="sec" id="inscription"></section>
+  <section class="sec sec--gris" id="faq"></section>
+  <section class="final" id="final"></section>
+</main>
+<footer class="pied" id="pied"></footer>
+
+<div class="badge-demo" id="badge-demo"><i></i><span></span></div>
+<a class="wa-flottant" id="wa-flottant" target="_blank" rel="noopener" aria-label="Écrire sur WhatsApp">
+  <svg viewBox="0 0 32 32" fill="#fff"><path d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 7L3 29l6.4-2c2 1.1 4.3 1.7 6.6 1.7 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.4c-2.1 0-4.1-.6-5.9-1.7l-.4-.3-3.8 1.2 1.2-3.7-.3-.4c-1.2-1.8-1.9-3.9-1.9-6.1C4.9 9.7 9.9 4.8 16 4.8s11.1 4.9 11.1 11-5 10.6-11.1 10.6zm6.1-7.9c-.3-.2-2-1-2.3-1.1-.3-.1-.5-.2-.8.2-.2.3-.9 1.1-1.1 1.3-.2.2-.4.3-.7.1-.3-.2-1.4-.5-2.7-1.7-1-.9-1.7-2-1.9-2.3-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6s-.8-1.8-1-2.5c-.3-.7-.5-.6-.8-.6h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.7 5 .8.3 1.4.5 1.9.7.8.3 1.6.2 2.2.1.7-.1 2-.8 2.3-1.6.3-.8.3-1.5.2-1.6-.1-.2-.3-.3-.6-.4z"/></svg>
+</a>
+
+<script src="content.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/Flip.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.27/dist/lenis.min.js"></script>
+<script>
+(() => {
+'use strict';
+const S = window.SITE;
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const wa = msg => `https://wa.me/${S.whatsapp}?text=${encodeURIComponent(msg || S.whatsappMessages.general)}`;
+const FLECHE = '<svg class="fleche" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+const CAURI = `<svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="20" rx="13.5" ry="17.5" fill="#FFB46B"/><ellipse cx="17" cy="15" rx="5" ry="7" fill="#fff" opacity=".35"/><path d="M20 6.5c-3.2 8-3.2 19 0 27 3.2-8 3.2-19 0-27z" fill="#111"/><path d="M17.6 12h2M17.2 16h2.2M17 20h2.4M17.2 24h2.2M17.6 28h2M20.4 12h2M20.6 16h2.2M20.6 20h2.4M20.6 24h2.2M20.4 28h2" stroke="#FFB46B" stroke-width="1.3" stroke-linecap="round"/></svg>`;
+const COCHE = '<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#FFB46B"/><path d="M6 10.4l2.6 2.5L14 7.6" fill="none" stroke="#111" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+/* ================= Rendu à partir de content.js ================= */
+document.title = `${S.nomComplet} — École privée à ${S.quartier.split(',')[0]} (site de démonstration)`;
+
+$('#nav').innerHTML = `
+  <a class="logo" href="#hero" aria-label="${esc(S.nomComplet)}, accueil">${CAURI}<span class="logo__txt"><small>${esc(S.type)}</small><strong>${esc(S.nom)}</strong></span></a>
+  <ul class="nav__liens">${S.nav.map(l => `<li><a href="${l.href}">${esc(l.label)}</a></li>`).join('')}</ul>
+  <div class="nav__droite">
+    <a class="btn btn--orange nav__cta" href="#inscription">${esc(S.navCta)}</a>
+    <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu-mobile"><span></span><span></span></button>
+  </div>`;
+$('#menu-mobile').innerHTML = S.nav.map(l => `<a href="${l.href}">${esc(l.label)}</a>`).join('') +
+  `<a class="btn btn--noir" href="${wa()}" target="_blank" rel="noopener">${esc(S.hero.cta)} ${FLECHE}</a>`;
+
+const H = S.hero;
+$('#hero-texte').innerHTML = `
+  <span class="pastille"><i class="pastille__point"></i>${esc(H.pastille)}</span>
+  <h1 class="hero__titre" aria-label="${esc(H.titre.join(' '))}">${H.titre.map(t => `<span class="ligne" aria-hidden="true"><span>${esc(t)}</span></span>`).join('')}</h1>
+  <p class="hero__sous">${esc(H.sousTitre)}</p>
+  <div class="hero__actions">
+    <a class="btn btn--noir" href="${wa()}" target="_blank" rel="noopener">${esc(H.cta)} ${FLECHE}</a>
+    <a class="btn btn--ligne" href="${wa(S.whatsappMessages.visite)}" target="_blank" rel="noopener">${esc(H.cta2)}</a>
+  </div>
+  <ul class="puces">${H.puces.map(p => `<li>${COCHE}${esc(p)}</li>`).join('')}</ul>`;
+$('#defiler-txt').textContent = H.defiler;
+$('#badge-demo span').textContent = S.badgeDemo;
+$('#wa-flottant').href = wa();
+
+// graduations de la règle
+(() => {
+  let d = '';
+  for (let i = 0; i <= 48; i++) { const x = 12 + i * 10; const h = i % 10 === 0 ? 22 : i % 5 === 0 ? 15 : 9; d += `<line x1="${x}" y1="4" x2="${x}" y2="${4 + h}"/>`; }
+  $('#regle-graduations').innerHTML = d;
+})();
+
+/* ================= Menu mobile ================= */
+const burger = $('#burger'), menu = $('#menu-mobile'), liensMenu = $$('a', menu);
+let tlMenu = null;
+const setMenu = open => {
+  if (document.body.classList.contains('menu-ouvert') === open) return;
+  document.body.classList.toggle('menu-ouvert', open);
+  burger.setAttribute('aria-expanded', open); burger.setAttribute('aria-label', open ? 'Fermer le menu' : 'Ouvrir le menu');
+  const lenis = window.__site && window.__site.lenis;
+  if (lenis) open ? lenis.stop() : lenis.start();
+  if (tlMenu) tlMenu.kill();
+  if (RM) { gsap.set(menu, { visibility: open ? 'visible' : 'hidden', clipPath: open ? 'inset(0% 0% 0% 0%)' : 'inset(0% 0% 100% 0%)' }); gsap.set(liensMenu, { opacity: 1, yPercent: 0 }); return; }
+  tlMenu = open
+    // entrée : le rideau descend, puis les liens montent un par un
+    ? gsap.timeline()
+        .set(menu, { visibility: 'visible' })
+        .to(menu, { clipPath: 'inset(0% 0% 0% 0%)', duration: .65, ease: 'expo.inOut' })
+        .fromTo(liensMenu, { yPercent: 70, opacity: 0 }, { yPercent: 0, opacity: 1, duration: .7, ease: 'expo.out', stagger: .05 }, '-=.3')
+    // sortie : les liens s'effacent vers le haut (du dernier au premier), puis le rideau remonte
+    : gsap.timeline()
+        .to(liensMenu, { yPercent: -45, opacity: 0, duration: .3, ease: 'power2.in', stagger: { each: .035, from: 'end' } })
+        .to(menu, { clipPath: 'inset(0% 0% 100% 0%)', duration: .6, ease: 'expo.inOut' }, '-=.12')
+        .set(menu, { visibility: 'hidden' });
+};
+burger.addEventListener('click', () => setMenu(!document.body.classList.contains('menu-ouvert')));
+liensMenu.forEach(a => a.addEventListener('click', () => setMenu(false)));
+addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+addEventListener('resize', () => { if (innerWidth > 1080) setMenu(false); });
+
+/* ================= Globe de points reliés (canvas) ================= */
+const globe = (() => {
+  const cv = $('#globe'), ctx = cv.getContext('2d');
+  const N = 200, pts = [], edges = [];
+  const gold = Math.PI * (3 - Math.sqrt(5));
+  for (let i = 0; i < N; i++) {
+    const y = 1 - (i / (N - 1)) * 2, r = Math.sqrt(1 - y * y), th = gold * i;
+    pts.push({ x: Math.cos(th) * r, y, z: Math.sin(th) * r, sx: Math.random() * 2 - 1, sy: Math.random() * 2 - 1, d: Math.random() * .35 });
+  }
+  // 3 voisins les plus proches pour chaque point
+  const seen = new Set();
+  pts.forEach((p, i) => {
+    pts.map((q, j) => [j, (p.x - q.x) ** 2 + (p.y - q.y) ** 2 + (p.z - q.z) ** 2]).filter(([j]) => j !== i)
+      .sort((a, b) => a[1] - b[1]).slice(0, 3).forEach(([j]) => { const k = i < j ? i + '-' + j : j + '-' + i; if (!seen.has(k)) { seen.add(k); edges.push([i, j]); } });
+  });
+  // gros nœuds flous (comme sur l'image de référence), quelques-uns en orange
+  const noeuds = [5, 23, 41, 66, 88, 104, 131, 150, 171, 189, 58, 120].map((i, k) => ({ i, r: 5 + (k % 4) * 2.2, orange: k % 5 === 1 }));
+  const st = { p: RM ? 1 : 0, lignes: RM ? 1 : 0, rot: 0, vit: .0011, mx: 0, my: 0, tx: 0, ty: 0, actif: true, extra: 0 };
+  let W = 0, Hh = 0, dpr = 1;
+  const resize = () => { const b = cv.getBoundingClientRect(); dpr = Math.min(devicePixelRatio || 1, 2); W = b.width; Hh = b.height; cv.width = W * dpr; cv.height = Hh * dpr; };
+  resize(); addEventListener('resize', resize);
+  addEventListener('pointermove', e => { st.tx = (e.clientX / innerWidth - .5); st.ty = (e.clientY / innerHeight - .5); });
+  const ease = t => 1 - Math.pow(1 - Math.min(Math.max(t, 0), 1), 3);
+  const proj = new Array(N);
+  const draw = () => {
+    if (!st.actif) return;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, Hh);
+    const R = W * .42, cx = W / 2, cy = Hh / 2;
+    const ay = st.rot + st.mx * .6, ax = .38 + st.my * .35;
+    const ca = Math.cos(ay), sa = Math.sin(ay), cb = Math.cos(ax), sb = Math.sin(ax);
+    for (let i = 0; i < N; i++) {
+      const p = pts[i];
+      let x = p.x * ca + p.z * sa, z = -p.x * sa + p.z * ca, y = p.y;
+      const y2 = y * cb - z * sb, z2 = y * sb + z * cb;
+      const e = ease((st.p - p.d) / (1 - .35));
+      const px = cx + x * R, py = cy + y2 * R;
+      const sx = cx + p.sx * W * .9, sy = cy + p.sy * Hh * .9;
+      proj[i] = { x: sx + (px - sx) * e, y: sy + (py - sy) * e, z: z2, e };
+    }
+    ctx.lineWidth = 1;
+    for (const [a, b] of edges) {
+      const A = proj[a], B = proj[b], zz = (A.z + B.z) / 2;
+      const al = (.05 + .32 * (zz + 1) / 2) * st.lignes * Math.min(A.e, B.e);
+      if (al < .01) continue;
+      ctx.strokeStyle = `rgba(150,150,145,${al})`;
+      ctx.beginPath(); ctx.moveTo(A.x, A.y); ctx.lineTo(B.x, B.y); ctx.stroke();
+    }
+    for (let i = 0; i < N; i++) {
+      const P = proj[i], k = (P.z + 1) / 2;
+      ctx.fillStyle = `rgba(140,140,135,${(.18 + .55 * k) * Math.max(P.e, .25)})`;
+      ctx.beginPath(); ctx.arc(P.x, P.y, .9 + 1.8 * k, 0, 6.283); ctx.fill();
+    }
+    for (const n of noeuds) {
+      const P = proj[n.i], k = (P.z + 1) / 2;
+      ctx.fillStyle = n.orange ? `rgba(255,170,90,${(.25 + .5 * k) * P.e})` : `rgba(195,195,190,${(.18 + .45 * k) * P.e})`;
+      ctx.beginPath(); ctx.arc(P.x, P.y, n.r * (.55 + .6 * k), 0, 6.283); ctx.fill();
+    }
+  };
+  const loop = () => {
+    st.mx += (st.tx - st.mx) * .04; st.my += (st.ty - st.my) * .04;
+    st.rot += st.vit + st.extra; st.extra *= .92;
+    draw(); requestAnimationFrame(loop);
+  };
+  new IntersectionObserver(([en]) => { st.actif = en.isIntersecting; }).observe(cv);
+  requestAnimationFrame(loop);
+  return st;
+})();
+
+/* ================= Drapeau qui flotte (SVG recalculé à chaque image) ================= */
+const drapeau = (() => {
+  const g = $('#drapeau-tissu');
+  const FX = 15, FW = 250, FH = 150;           // position et taille du tissu dans le SVG
+  const bandes = ['#F77F00', '#FFFFFF', '#009E60'];
+  const NS = 'http://www.w3.org/2000/svg';
+  const polys = [], ombres = [];
+  bandes.forEach(c => { const p = document.createElementNS(NS, 'path'); p.setAttribute('fill', c); g.appendChild(p); polys.push(p); });
+  const NO = 16;
+  for (let i = 0; i < NO; i++) { const p = document.createElementNS(NS, 'path'); g.appendChild(p); ombres.push(p); }
+  const bord = document.createElementNS(NS, 'path'); bord.setAttribute('fill', 'none'); bord.setAttribute('stroke', 'rgba(0,0,0,.08)'); g.appendChild(bord);
+  const st = { y: RM ? 0 : 250, sx: RM ? 1 : .12, amp: 1, t: 0 };
+  const off = (u, t) => st.amp * 13 * Math.pow(u, 1.1) * Math.sin(u * 7.2 - t * 3.4) + st.amp * 4 * u * Math.sin(u * 13 - t * 5.1);
+  const pente = (u, t) => Math.cos(u * 7.2 - t * 3.4) * Math.pow(u, .9);
+  const edge = (u0, u1, t, top) => {
+    const n = 8, pts = [];
+    for (let k = 0; k <= n; k++) { const u = u0 + (u1 - u0) * k / n; pts.push([FX + u * FW * st.sx, (top ? 26 : 26 + FH) + st.y + off(u, t)]); }
+    return pts;
+  };
+  const path = (u0, u1, t) => {
+    const a = edge(u0, u1, t, true), b = edge(u0, u1, t, false).reverse();
+    return 'M' + a.concat(b).map(p => p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join('L') + 'Z';
+  };
+  const render = t => {
+    polys.forEach((p, i) => p.setAttribute('d', path(i / 3, (i + 1) / 3 + (i < 2 ? .004 : 0), t)));
+    ombres.forEach((p, i) => {
+      const u0 = i / NO, u1 = (i + 1) / NO, s = pente((u0 + u1) / 2, t);
+      p.setAttribute('d', path(u0, u1 + .002, t));
+      p.setAttribute('fill', s > 0 ? `rgba(255,255,255,${(s * .22).toFixed(3)})` : `rgba(0,0,0,${(-s * .22).toFixed(3)})`);
+    });
+    bord.setAttribute('d', path(0, 1, t));
+  };
+  const loop = now => { st.t = now / 1000; render(st.t); requestAnimationFrame(loop); };
+  requestAnimationFrame(loop);
+  return st;
+})();
+
+/* ================= Sections 2 à 14 : rendu ================= */
+const ETOILE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.8 6 6.6.8-4.9 4.5 1.3 6.5L12 17.2l-5.8 3.2 1.3-6.5-4.9-4.5 6.6-.8z"/></svg>';
+const etoiles = n => `<span class="etoiles" role="img" aria-label="${n} étoiles sur 5">${ETOILE.repeat(n)}</span>`;
+const titre = (lignes, tag = 'h2') => `<${tag} class="h2">${lignes.map(l => `<span class="ligne"><span>${esc(l)}</span></span>`).join('')}</${tag}>`;
+const tete = (kicker, lignes, texte) => `<div class="tete"><div>${kicker ? `<span class="kicker">${esc(kicker)}</span>` : ''}${titre(lignes)}</div>${texte ? `<p data-rev>${esc(texte)}</p>` : ''}</div>`;
+const nb = (v, d = 1) => v.toLocaleString('fr-FR', { minimumFractionDigits: d, maximumFractionDigits: d });
+const lienWa = (msg, cls, txt, extra = '') => `<a class="${cls}" href="${wa(msg)}" target="_blank" rel="noopener"${extra}>${txt}</a>`;
+const NOM_CYCLE = { maternelle: 'Maternelle', primaire: 'Primaire', college: 'Collège' };
+const SVG_TEL = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>';
+const SVG_LIEU = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>';
+const SVG_HEURE = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
+const SVG_CLOCHE = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>';
+const CHEVRON = d => `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="${d < 0 ? 'M15 6l-6 6 6 6' : 'M9 6l6 6-6 6'}"/></svg>`;
+
+// 2. Bande de confiance
+(() => {
+  const items = S.confiance.matieres.map(m => `<span class="m">${esc(m)}</span>`).join('');
+  $('#confiance').innerHTML = `<p data-rev>${esc(S.confiance.phrase)}</p><div class="defile"><div class="defile__piste">${items}<span aria-hidden="true" style="display:contents">${items}</span></div></div>`;
+})();
+
+// 3. Témoignage
+(() => {
+  const T = S.temoignage;
+  $('#temoignage').innerHTML = `<figure class="temoin" data-rev>${etoiles(5)}
+    <blockquote>${T.citation.split(' ').map(w => `<span class="mot">${esc(w)}</span>`).join(' ')}</blockquote>
+    <figcaption><span class="signature">${esc(T.auteur)}</span><span class="temoin__role">${esc(T.role)}</span></figcaption></figure>`;
+})();
+
+// 4. Ce qui inquiète les parents (3 cartes pastel animées)
+(() => {
+  const P = S.problemes;
+  const visuels = {
+    classe: () => {
+      let s = '<rect x="70" y="4" width="120" height="16" rx="4" fill="#3A2A1C" opacity=".85"/><circle cx="48" cy="12" r="7" fill="#A84A08"/>';
+      let i = 0;
+      for (let r = 0; r < 5; r++) for (let c = 0; c < 10; c++, i++) {
+        const x = 22 + c * 24, y = 48 + r * 25;
+        s += `<rect x="${x - 9}" y="${y + 8}" width="18" height="4" rx="2" fill="rgba(168,74,8,.22)"/>`;
+        s += `<circle class="tete-eleve${i === 33 ? ' decroche' : ''}" style="--i:${i}" cx="${x}" cy="${y}" r="7.5" fill="${i === 33 ? '#A84A08' : 'rgba(168,74,8,.5)'}"/>`;
+      }
+      return `<svg viewBox="0 0 260 175" aria-hidden="true">${s}</svg>`;
+    },
+    suivi: () => `<svg viewBox="0 0 260 175" aria-hidden="true">
+      <path d="M8 40H252M8 85H252M8 130H252" stroke="rgba(31,95,173,.14)" stroke-width="1.5"/>
+      <path class="courbe" d="M10 52 C40 46 60 62 85 66 S130 92 155 100 S205 126 238 136" fill="none" stroke="#1F5FAD" stroke-width="3.5" stroke-linecap="round"/>
+      <text x="14" y="166" font-family="DM Mono" font-size="11" fill="rgba(31,95,173,.6)">OCT</text><text x="112" y="166" font-family="DM Mono" font-size="11" fill="rgba(31,95,173,.6)">NOV</text><text x="212" y="166" font-family="DM Mono" font-size="11" fill="rgba(31,95,173,.6)">DÉC</text>
+      <g class="alerte"><circle cx="238" cy="136" r="9" fill="#E5484D"/><circle cx="238" cy="136" r="3.5" fill="#fff"/>
+      <rect x="104" y="2" width="152" height="34" rx="12" fill="#fff"/><text x="180" y="24" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-weight="600" font-size="13" fill="#1F5FAD">Bulletin : surprise !</text>
+      <path d="M238 36 L238 122" stroke="#E5484D" stroke-width="1.5" stroke-dasharray="3 4"/></g></svg>`,
+    journee: () => {
+      let ticks = '';
+      for (let k = 0; k < 12; k++) { const a = k * Math.PI / 6; ticks += `<line x1="${70 + Math.cos(a) * 38}" y1="${90 + Math.sin(a) * 38}" x2="${70 + Math.cos(a) * 44}" y2="${90 + Math.sin(a) * 44}" stroke="rgba(91,63,196,.45)" stroke-width="2" stroke-linecap="round"/>`; }
+      return `<svg viewBox="0 0 260 175" aria-hidden="true">
+        <circle cx="70" cy="90" r="52" fill="#fff"/>${ticks}
+        <line class="aiguille aiguille--h" x1="70" y1="90" x2="70" y2="64" stroke="#2B2B2B" stroke-width="4" stroke-linecap="round"/>
+        <line class="aiguille aiguille--min" x1="70" y1="90" x2="70" y2="52" stroke="#5B3FC4" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="70" cy="90" r="4.5" fill="#5B3FC4"/>
+        <text x="138" y="78" font-family="DM Mono" font-size="11.5" fill="#5B3FC4">BOUCHONS · +45 MIN</text>
+        <rect x="134" y="92" width="122" height="40" rx="12" fill="rgba(91,63,196,.13)"/>
+        ${[0, 1, 2].map(i => `<g class="voiture" style="--i:${i}"><rect x="${140 + i * 34}" y="104" width="27" height="16" rx="6" fill="#5B3FC4" opacity="${.45 + i * .25}"/></g>`).join('')}
+      </svg>`;
+    }
+  };
+  $('#problemes').innerHTML = `<div class="wrap">${tete('', P.titre)}<div class="cartes3">${P.cartes.map(c => `
+    <article class="carte3 c-${c.couleur}" data-rev><h3>${esc(c.titre)}</h3><p>${esc(c.texte)}</p><div class="carte3__visuel anim">${visuels[c.anim]()}</div></article>`).join('')}</div></div>`;
+})();
+
+// 5. Notre réponse (bento, 4 illustrations SVG)
+(() => {
+  const R = S.reponse, T = Object.fromEntries(R.tuiles.map(t => [t.id, t]));
+  const txt = t => `<div><h3>${esc(t.titre)}</h3><p>${esc(t.texte)}</p></div>`;
+  const engrenage = (() => { let d = ''; for (let k = 0; k < 32; k++) { const a = k * Math.PI / 16 - Math.PI / 32, r = (Math.floor(k / 2) % 2 === 0) ? 36 : 27; d += (k ? 'L' : 'M') + (40 + Math.cos(a) * r).toFixed(1) + ' ' + (40 + Math.sin(a) * r).toFixed(1); } return d + 'Z'; })();
+  $('#reponse').innerHTML = `<div class="wrap">${tete(R.kicker, R.titre)}<div class="bento">
+    <article class="tuile tuile--effectif anim" data-rev>
+      <div class="vingt-cinq"><span data-compte="${esc(T.effectif.chiffre)}">${esc(T.effectif.chiffre)}</span><small>${esc(T.effectif.legende)}</small></div>
+      <div class="bancs" aria-hidden="true">${Array.from({ length: 25 }, (_, i) => `<i style="--i:${i}"></i>`).join('')}</div>
+      ${txt(T.effectif)}
+    </article>
+    <article class="tuile tuile--carnet anim" data-rev>
+      ${txt(T.carnet)}
+      <div class="chat" aria-hidden="true">
+        <div class="chat__tete">${CAURI}<div><strong>${esc(S.nom)} · ${esc(T.carnet.groupe)}</strong><small>${esc(T.carnet.statut)}</small></div></div>
+        ${R.messages.map((m, i) => `<div class="bulle bulle--${m.de}" style="--i:${i}">${esc(m.texte)}</div>`).join('')}
+      </div>
+    </article>
+    <article class="tuile tuile--car anim" data-rev>
+      <svg class="route" viewBox="0 0 320 110" aria-hidden="true">
+        <rect x="0" y="44" width="320" height="46" rx="23" fill="#E2E2DE"/>
+        <line class="route__tirets" x1="14" y1="67" x2="306" y2="67" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+        <g transform="translate(16 18)"><line x1="6" y1="0" x2="6" y2="28" stroke="#B8520A" stroke-width="2"/><circle cx="6" cy="6" r="6" fill="#FFB46B"/></g>
+        <g transform="translate(286 18)"><line x1="6" y1="0" x2="6" y2="28" stroke="#B8520A" stroke-width="2"/><circle cx="6" cy="6" r="6" fill="#FFB46B"/></g>
+        <g transform="translate(98 12)"><g class="car-scolaire">
+          <rect x="0" y="0" width="124" height="54" rx="13" fill="#FFB46B"/>
+          ${[10, 37, 64, 91].map(x => `<rect x="${x}" y="9" width="22" height="17" rx="4" fill="#fff" opacity=".92"/>`).join('')}
+          <rect x="0" y="33" width="124" height="4" fill="#B8520A" opacity=".45"/>
+          <text x="62" y="49" text-anchor="middle" font-family="DM Mono" font-size="8" fill="#7A3A06">${esc(S.nom.toUpperCase())}</text>
+          <circle cx="27" cy="56" r="10" fill="#2B2B2B"/><circle cx="27" cy="56" r="4" fill="#A3A39E"/>
+          <circle cx="97" cy="56" r="10" fill="#2B2B2B"/><circle cx="97" cy="56" r="4" fill="#A3A39E"/>
+        </g></g>
+      </svg>
+      <div class="arrets">${T.car.arrets.map(a => `<span>${esc(a)}</span>`).join('')}</div>
+      ${txt(T.car)}
+    </article>
+    <article class="tuile tuile--activites anim" data-rev>
+      <div class="activites" aria-hidden="true">
+        <svg class="ballon" viewBox="0 0 64 64"><circle cx="32" cy="32" r="29" fill="#fff" stroke="#2B2B2B" stroke-width="2.5"/><path d="M32 20l11 8-4 13H25l-4-13z" fill="#2B2B2B"/><path d="M32 20V5M43 28l14-5M39 41l9 12M25 41l-9 12M21 28L7 23" stroke="#2B2B2B" stroke-width="2.5"/></svg>
+        <svg class="engrenage" viewBox="0 0 80 80"><path d="${engrenage}" fill="#5B3FC4"/><circle cx="40" cy="40" r="11" fill="#ECE6FF"/></svg>
+        <svg class="hello" viewBox="0 0 110 70"><rect x="2" y="2" width="106" height="50" rx="18" fill="#fff"/><path d="M26 50 L20 68 L42 51Z" fill="#fff"/><text x="55" y="34" text-anchor="middle" font-family="Bricolage Grotesque" font-weight="700" font-size="20" fill="#5B3FC4">Hello!</text></svg>
+      </div>
+      ${txt(T.activites)}
+    </article>
+  </div></div>`;
+})();
+
+// 6. Cycles (blocs alternés + carte d'interface flottante)
+(() => {
+  const C = S.cycles;
+  const carte = k => {
+    const tete = `<div class="carte-tete"><strong>${esc(k.titre)}</strong><span>${esc(k.etiquette)}</span></div>`;
+    if (k.type === 'journee') return tete + k.lignes.map(([h, l]) => `<div class="horaire"><b>${esc(h)}</b><span>${esc(l)}</span></div>`).join('');
+    if (k.type === 'bulletin') return tete + k.lignes.map(([m, v]) => `<div class="note"><span>${esc(m)}</span><span class="note__barre"><i style="width:${v / 20 * 100}%"></i></span><b data-note="${v}">${nb(v)}</b></div>`).join('') +
+      `<div class="moyenne"><span>Moyenne</span><b><span data-note="${k.moyenne}">${nb(k.moyenne)}</span>/20</b></div>`;
+    const C2 = 2 * Math.PI * 46;
+    return tete + `<div class="resultat"><div class="anneau"><svg viewBox="0 0 112 112"><circle cx="56" cy="56" r="46" fill="none" stroke="#F0F0ED" stroke-width="11"/><circle class="anneau__arc" cx="56" cy="56" r="46" fill="none" stroke="#FFB46B" stroke-width="11" stroke-linecap="round" stroke-dasharray="${C2.toFixed(1)}" stroke-dashoffset="${(C2 * (1 - k.chiffre / 100)).toFixed(1)}" data-c="${C2.toFixed(1)}"/></svg><b><span><span data-compte="${k.chiffre}">${k.chiffre}</span> %</span></b></div><p><strong>${esc(k.legende)}</strong>${esc(k.detail)}</p></div>`;
+  };
+  $('#cycles').innerHTML = `<div class="wrap">${tete(C.kicker, C.titre)}${C.liste.map(c => `
+    <article class="cycle" id="cycle-${c.id}">
+      <div class="cycle__media"><div class="cycle__photo"><img src="${esc(c.photo)}" alt="${esc(c.nom)} : salle de classe" loading="lazy"></div><div class="cycle__carte">${carte(c.carte)}</div></div>
+      <div class="cycle__texte" data-rev><h3 class="cycle__nom">${esc(c.nom)}</h3><span class="cycle__niv">${esc(c.niveaux)}</span><p>${esc(c.texte)}</p>
+        <ul class="coches">${c.points.map(p => `<li>${COCHE}${esc(p)}</li>`).join('')}</ul>
+        ${lienWa(S.whatsappMessages.programme + c.nom, 'btn btn--noir', `${esc(C.bouton)} ${FLECHE}`)}</div>
+    </article>`).join('')}</div>`;
+})();
+
+// 7. Classes et places disponibles (filtre animé)
+(() => {
+  const K = S.classes;
+  const carte = c => {
+    const complet = c.places === 0, urgent = !complet && c.places <= 2;
+    const txt = complet ? 'Complet' : c.places === 1 ? '1 place restante' : `${c.places} places restantes`;
+    const msg = complet ? `${S.whatsappMessages.attente}${c.nom} (${c.court}).` : `${S.whatsappMessages.place}${c.nom} (${c.court}) pour la rentrée ${S.annee}.`;
+    return `<article class="classe cy-${c.cycle}${complet ? ' complet' : ''}" data-cycle="${c.cycle}">
+      <div class="classe__haut"><span class="classe__court">${esc(c.court)}</span><span class="classe__cycle">${NOM_CYCLE[c.cycle]}</span></div>
+      <div><h3>${esc(c.nom)}</h3><p class="classe__info">${esc(c.age)} · ${esc(c.horaires)}</p></div>
+      <div><div class="places"><strong class="${urgent ? 'urgent' : ''}">${txt}</strong><span>sur ${c.total}</span></div><div class="jauge" role="img" aria-label="${c.total - c.places} places occupées sur ${c.total}"><i class="${urgent ? 'urgent' : ''}" style="width:${(c.total - c.places) / c.total * 100}%"></i></div></div>
+      <span class="classe__frais">${esc(K.frais)}</span>
+      ${lienWa(msg, `btn btn--petit ${complet ? 'btn--ligne' : 'btn--noir'}`, complet ? esc(K.complet) : `${esc(K.bouton)} ${FLECHE}`)}
+    </article>`;
+  };
+  $('#classes').innerHTML = `<div class="wrap">${tete(K.kicker, K.titre, K.intro)}
+    <div class="filtres" role="group" aria-label="Filtrer par cycle"><span class="filtres__fond"></span>${K.filtres.map((f, i) => `<button class="filtre${i ? '' : ' is-on'}" data-f="${f.id}" aria-pressed="${!i}">${esc(f.label)}</button>`).join('')}</div>
+    <div class="grille-classes" id="grille-classes">${K.liste.map(carte).join('')}</div></div>`;
+  const fond = $('.filtres__fond'), btns = $$('.filtre');
+  const placeFond = b => { fond.style.left = b.offsetLeft + 'px'; fond.style.top = b.offsetTop + 'px'; fond.style.width = b.offsetWidth + 'px'; fond.style.bottom = 'auto'; fond.style.height = b.offsetHeight + 'px'; };
+  requestAnimationFrame(() => placeFond(btns[0]));
+  addEventListener('resize', () => placeFond($('.filtre.is-on')));
+  document.fonts.ready.then(() => placeFond($('.filtre.is-on')));
+  btns.forEach(b => b.addEventListener('click', () => {
+    if (b.classList.contains('is-on')) return;
+    btns.forEach(x => { x.classList.toggle('is-on', x === b); x.setAttribute('aria-pressed', x === b); });
+    placeFond(b);
+    const f = b.dataset.f, cartes = $$('.classe');
+    const etat = window.Flip && !RM ? Flip.getState(cartes) : null;
+    cartes.forEach(c => { c.style.display = f === 'tout' || c.dataset.cycle === f ? '' : 'none'; });
+    $('#grille-classes').scrollLeft = 0;
+    if (etat) Flip.from(etat, {
+      duration: .65, ease: 'power3.inOut', absolute: true, scale: true, nested: true,
+      onEnter: els => gsap.fromTo(els, { opacity: 0, scale: .85 }, { opacity: 1, scale: 1, duration: .55, delay: .15, ease: 'back.out(1.4)' }),
+      onLeave: els => gsap.to(els, { opacity: 0, scale: .85, duration: .35 }),
+      onComplete: () => ScrollTrigger.refresh()
+    });
+    else ScrollTrigger.refresh();
+  }));
+})();
+
+// 8. Calendrier interactif
+(() => {
+  const C = S.calendrier;
+  const parse = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+  const memeJour = (a, b) => a && b && a.getTime() === b.getTime();
+  const fmtMois = new Intl.DateTimeFormat('fr-FR', { month: 'long', year: 'numeric' });
+  const fmtCourt = new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'short' });
+  const fmtMoisCourt = new Intl.DateTimeFormat('fr-FR', { month: 'short' });
+  const type = id => C.types.find(t => t.id === id);
+  const evts = C.evenements.map((e, i) => ({ ...e, i, d: parse(e.date), f: parse(e.fin || e.date) })).sort((a, b) => a.d - b.d);
+  const [y0, m0] = C.moisDepart.split('-').map(Number);
+  const min = new Date(y0, m0 - 1, 1), maxE = evts.reduce((m, e) => e.f > m ? e.f : m, min), max = new Date(maxE.getFullYear(), maxE.getMonth(), 1);
+  let mois = new Date(min), filtre = 'tout', sel = null;
+  const ok = e => filtre === 'tout' || e.type === filtre;
+
+  $('#calendrier').innerHTML = `<div class="wrap">${tete(C.kicker, C.titre)}<div class="cal-grille">
+    <div class="cal" data-rev>
+      <div class="cal__tete"><h3 id="cal-mois" aria-live="polite"></h3><div class="cal__nav"><button id="cal-prec" aria-label="Mois précédent">${CHEVRON(-1)}</button><button id="cal-suiv" aria-label="Mois suivant">${CHEVRON(1)}</button></div></div>
+      <div class="cal__sem" aria-hidden="true">${['L', 'M', 'M', 'J', 'V', 'S', 'D'].map(j => `<span>${j}</span>`).join('')}</div>
+      <div class="cal__fenetre"><div class="cal__jours" id="cal-jours"></div></div>
+      <p class="cal__legende"><i></i>${esc(type('vacances').label)}</p>
+    </div>
+    <div data-rev>
+      <div class="cal-filtres" role="group" aria-label="Filtrer les dates">${C.types.map((t, i) => `<button class="cal-filtre${i ? '' : ' is-on'}" data-t="${t.id}" aria-pressed="${!i}">${t.couleur ? `<i style="background:${t.couleur}"></i>` : ''}${esc(t.label)}</button>`).join('')}</div>
+      <p class="evts__titre" id="evts-titre"></p>
+      <div class="evts" id="evts"></div>
+    </div></div></div>`;
+
+  const jours = $('#cal-jours'), liste = $('#evts');
+  const rendreMois = dir => {
+    $('#cal-mois').textContent = fmtMois.format(mois);
+    $('#cal-prec').disabled = mois <= min; $('#cal-suiv').disabled = mois >= max;
+    const an = mois.getFullYear(), m = mois.getMonth(), decal = (new Date(an, m, 1).getDay() + 6) % 7, n = new Date(an, m + 1, 0).getDate();
+    let h = '<span></span>'.repeat(decal);
+    for (let j = 1; j <= n; j++) {
+      const d = new Date(an, m, j), ici = evts.filter(e => ok(e) && d >= e.d && d <= e.f);
+      const vac = ici.some(e => e.type === 'vacances');
+      const debut = ici.filter(e => memeJour(e.d, d));
+      const cls = ['jour', vac ? 'jour--vac' : '', debut.length ? 'jour--evt' : '', memeJour(sel, d) ? 'is-sel' : ''].join(' ');
+      h += debut.length
+        ? `<button class="${cls}" data-j="${j}" aria-label="${j} ${esc(fmtMois.format(mois))} : ${esc(debut.map(e => e.titre).join(', '))}">${j}<span class="jour__pts">${[...new Set(debut.map(e => e.type))].map(t => `<i style="background:${type(t).couleur}"></i>`).join('')}</span></button>`
+        : `<span class="${cls}">${j}</span>`;
+    }
+    jours.innerHTML = h;
+    if (dir && !RM) gsap.fromTo(jours, { xPercent: dir * 14, opacity: 0 }, { xPercent: 0, opacity: 1, duration: .55, ease: 'power3.out' });
+  };
+  const rendreListe = anime => {
+    const prochains = evts.filter(e => ok(e) && e.f >= mois).slice(0, 5);
+    $('#evts-titre').textContent = `Prochaines dates · dès ${fmtMois.format(mois)}`;
+    liste.innerHTML = prochains.length ? prochains.map(e => {
+      const t = type(e.type), plage = e.fin ? `Du ${fmtCourt.format(e.d)} au ${fmtCourt.format(e.f)} · ` : '';
+      return `<article class="evt${sel && sel >= e.d && sel <= e.f ? ' is-sel' : ''}" data-i="${e.i}" tabindex="0">
+        <div class="evt__date"><b>${e.d.getDate()}</b><span>${esc(fmtMoisCourt.format(e.d).replace('.', ''))}</span></div>
+        <div><span class="evt__type"><i style="background:${t.couleur}"></i>${esc(t.label)}</span><h4>${esc(e.titre)}</h4><p>${esc(plage + e.detail)}</p></div>
+        ${lienWa(`${S.whatsappMessages.rappel}${e.titre} (${fmtCourt.format(e.d)} ${e.d.getFullYear()}).`, 'evt__rappel', SVG_CLOCHE, ` aria-label="${esc(C.rappel)} : ${esc(e.titre)}"`)}
+      </article>`;
+    }).join('') : `<p class="evts__vide">Aucune date de ce type à venir.</p>`;
+    if (anime && !RM) gsap.from(liste.children, { y: 16, opacity: 0, duration: .5, stagger: .05, ease: 'power3.out' });
+  };
+  const allerA = (d, dir) => { mois = new Date(d.getFullYear(), d.getMonth(), 1); rendreMois(dir); rendreListe(true); };
+  $('#cal-prec').addEventListener('click', () => { sel = null; allerA(new Date(mois.getFullYear(), mois.getMonth() - 1, 1), -1); });
+  $('#cal-suiv').addEventListener('click', () => { sel = null; allerA(new Date(mois.getFullYear(), mois.getMonth() + 1, 1), 1); });
+  jours.addEventListener('click', e => {
+    const b = e.target.closest('[data-j]'); if (!b) return;
+    sel = new Date(mois.getFullYear(), mois.getMonth(), +b.dataset.j);
+    rendreMois(0); rendreListe(false);
+    const cible = $('.evt.is-sel', liste); if (cible && !RM) gsap.fromTo(cible, { scale: .97 }, { scale: 1, duration: .5, ease: 'back.out(2)' });
+  });
+  const choisirEvt = el => {
+    const e = evts.find(x => x.i === +el.dataset.i); if (!e) return;
+    const dir = Math.sign(new Date(e.d.getFullYear(), e.d.getMonth(), 1) - mois);
+    sel = e.d; if (dir) allerA(e.d, dir); else { rendreMois(0); rendreListe(false); }
+  };
+  liste.addEventListener('click', e => { if (e.target.closest('.evt__rappel')) return; const el = e.target.closest('.evt'); if (el) choisirEvt(el); });
+  liste.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.classList.contains('evt')) choisirEvt(e.target); });
+  $$('.cal-filtre').forEach(b => b.addEventListener('click', () => {
+    $$('.cal-filtre').forEach(x => { x.classList.toggle('is-on', x === b); x.setAttribute('aria-pressed', x === b); });
+    filtre = b.dataset.t; sel = null; rendreMois(0); rendreListe(true);
+  }));
+  rendreMois(0); rendreListe(false);
+})();
+
+// 9. Chiffres
+$('#chiffres').innerHTML = `<div class="wrap"><div class="chiffres__grille">${S.chiffres.map(c => `<div class="chiffre" data-rev><b><span data-compte="${c.valeur}">${c.valeur}</span><em>${esc(c.suffixe)}</em></b><span>${esc(c.legende)}</span></div>`).join('')}</div><p class="chiffres__note">${esc(S.chiffresNote)}</p></div>`;
+
+// 10. Vie scolaire
+$('#vie').innerHTML = `<div class="wrap">${tete(S.vie.kicker, S.vie.titre)}<div class="galerie">${S.vie.photos.map(p => `<figure class="ph${p.taille ? ' ph--' + p.taille : ''}"><img src="${esc(p.src)}" alt="${esc(p.legende)}" loading="lazy"><figcaption>${esc(p.legende)}</figcaption></figure>`).join('')}</div></div>`;
+
+// 11. Avis
+(() => {
+  const A = S.avis, fonds = [['#FFE6D1', '#A84A08'], ['#DCEEFF', '#1F5FAD'], ['#ECE6FF', '#5B3FC4'], ['#E5F6EC', '#2E7D4F'], ['#FFF1C2', '#8A6A00']];
+  const cartes = cache => A.liste.map((a, i) => `<article class="avis-carte"${cache ? ' aria-hidden="true"' : ''}><div>${etoiles(5)}<p>« ${esc(a.texte)} »</p></div><div class="auteur"><i style="background:${fonds[i % 5][0]};color:${fonds[i % 5][1]}">${esc(a.auteur[0])}</i><div><strong>${esc(a.auteur)}</strong><small>${esc(a.role)}</small></div></div></article>`).join('');
+  $('#avis').innerHTML = `<div class="wrap avis-grille"><div class="avis-note" data-rev><span class="kicker">${esc(A.kicker)}</span><b>${esc(A.note)}</b>${etoiles(5)}<p>${esc(A.noteSur)}</p></div><div class="avis-piste-wrap"><div class="avis-piste">${cartes(false)}${cartes(true)}</div></div></div>`;
+})();
+
+// 12. Inscription (étapes + formulaire vers WhatsApp)
+(() => {
+  const I = S.inscription, F = I.form;
+  const options = Object.keys(NOM_CYCLE).map(cy => `<optgroup label="${NOM_CYCLE[cy]}">${S.classes.liste.filter(c => c.cycle === cy).map(c => `<option value="${esc(c.nom)} (${esc(c.court)})">${esc(c.nom)} (${esc(c.court)})</option>`).join('')}</optgroup>`).join('');
+  $('#inscription').innerHTML = `<div class="wrap insc">
+    <div><span class="kicker">${esc(I.kicker)}</span>${titre(I.titre)}
+      <div class="etapes"><span class="etapes__ligne" aria-hidden="true"><i></i></span><ol>${I.etapes.map((e, i) => `<li class="etape"><span class="etape__num">0${i + 1}</span><div><h3>${esc(e.titre)}</h3><p>${esc(e.texte)}</p></div></li>`).join('')}</ol></div>
+      <div class="insc__photo" data-rev><img src="images/ecole-facade.jpg" alt="Façade de l'école" loading="lazy"><span>${SVG_LIEU}${esc(S.quartier)}</span></div>
+    </div>
+    <div data-rev>
+      <form class="form-carte" id="form-insc" novalidate>
+        <h3>${esc(F.titre)}</h3>
+        <div class="champs">
+          <div class="champ"><input id="f-parent" name="parent" placeholder=" " required autocomplete="name"><label for="f-parent">${esc(F.parent)}</label></div>
+          <div class="champ"><input id="f-enfant" name="enfant" placeholder=" " required autocomplete="off"><label for="f-enfant">${esc(F.enfant)}</label></div>
+          <div class="champ champ--plein"><select id="f-classe" name="classe" required><option value="" selected disabled hidden></option>${options}</select><label for="f-classe">${esc(F.classe)}</label></div>
+          <div class="champ champ--plein"><textarea id="f-msg" name="message" placeholder=" "></textarea><label for="f-msg">${esc(F.message)}</label></div>
+        </div>
+        <button class="btn btn--noir" type="submit">${esc(F.bouton)} ${FLECHE}</button>
+        <p class="form-note" id="form-note">${esc(F.note)}</p>
+      </form>
+      <div class="contacts">
+        <a href="tel:${S.telephone.replace(/\s/g, '')}"><i>${SVG_TEL}</i>${esc(S.telephone)}</a>
+        <div><i>${SVG_LIEU}</i>${esc(S.adresse)}</div>
+        <div><i>${SVG_HEURE}</i>${esc(S.secretariat)}</div>
+      </div>
+    </div></div>`;
+  const form = $('#form-insc');
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const champs = ['f-parent', 'f-enfant', 'f-classe'].map(id => $('#' + id));
+    const vide = champs.find(c => !c.value.trim());
+    if (vide) { vide.focus(); $('#form-note').textContent = 'Merci de remplir : ' + $(`label[for="${vide.id}"]`).textContent.toLowerCase() + '.'; return; }
+    $('#form-note').textContent = F.note;
+    const [p, en, cl] = champs.map(c => c.value.trim()), msg = $('#f-msg').value.trim();
+    const texte = `${S.whatsappMessages.inscription}\n${F.parent} : ${p}\n${F.enfant} : ${en}\n${F.classe} : ${cl}${msg ? '\n' + msg : ''}`;
+    window.open(wa(texte), '_blank', 'noopener');
+  });
+})();
+
+// 13. FAQ
+(() => {
+  const Q = S.faq;
+  $('#faq').innerHTML = `<div class="wrap faq-grille">
+    <div><span class="kicker">${esc(Q.kicker)}</span>${titre(Q.titre)}<p data-rev>${esc(Q.autre)}</p>${lienWa(S.whatsappMessages.general, 'btn btn--noir', `${esc(Q.bouton)} ${FLECHE}`, ' data-rev')}</div>
+    <div>${Q.liste.map((q, i) => `<div class="q${i ? '' : ' is-open'}" data-rev><button class="q__btn" aria-expanded="${!i}" aria-controls="rep-${i}" id="q-${i}">${esc(q.q)}<span class="q__plus" aria-hidden="true"></span></button><div class="q__rep" id="rep-${i}" role="region" aria-labelledby="q-${i}"><div><p>${esc(q.r)}</p></div></div></div>`).join('')}</div>
+  </div>`;
+  $$('.q__btn').forEach(b => b.addEventListener('click', () => {
+    const q = b.parentElement, ouvrir = !q.classList.contains('is-open');
+    $$('.q').forEach(x => { x.classList.remove('is-open'); $('.q__btn', x).setAttribute('aria-expanded', 'false'); });
+    if (ouvrir) { q.classList.add('is-open'); b.setAttribute('aria-expanded', 'true'); }
+    setTimeout(() => ScrollTrigger.refresh(), 600);
+  }));
+})();
+
+// 14. CTA final et footer
+(() => {
+  const F = S.final, P = S.footer;
+  $('#final').innerHTML = `${F.photos.map(src => `<div class="flotte" aria-hidden="true"><img src="${esc(src)}" alt="" loading="lazy"></div>`).join('')}
+    <div class="final__texte">${titre(F.titre)}<p data-rev>${esc(F.texte)}</p>${lienWa(S.whatsappMessages.inscription, 'btn btn--noir', `${esc(F.bouton)} ${FLECHE}`, ' data-rev')}</div>`;
+  const lettres = S.nom.toUpperCase().split('').map(l => l === ' ' ? '<span class="espace"></span>' : `<span>${esc(l)}</span>`).join('');
+  $('#pied').innerHTML = `<div class="pied__haut">
+      <div><a class="logo" href="#hero" style="margin-bottom:26px">${CAURI}<span class="logo__txt"><small style="color:#8A8A84">${esc(S.type)}</small><strong>${esc(S.nom)}</strong></span></a><p style="margin-top:26px">${esc(P.phrase)}</p>
+        <div class="pied__contact"><a href="tel:${S.telephone.replace(/\s/g, '')}">${esc(S.telephone)}</a><a href="${wa()}" target="_blank" rel="noopener">WhatsApp</a><span>${esc(S.adresse)}</span></div></div>
+      <div class="pied__cols">${P.colonnes.map(c => `<div><h4>${esc(c.titre)}</h4>${c.liens.map(([t, h]) => `<a href="${h}">${esc(t)}</a>`).join('')}</div>`).join('')}</div>
+    </div>
+    <div class="pied__mot" aria-hidden="true">${lettres}</div>
+    <div class="pied__bas"><span>© ${new Date().getFullYear()} ${esc(S.nomComplet)}</span><span>${esc(P.mention)}</span></div>`;
+})();
+
+/* ================= Navigation au scroll, bouton WhatsApp ================= */
+const nav = $('#nav'), waBtn = $('#wa-flottant');
+const onScroll = () => {
+  const y = scrollY;
+  nav.classList.toggle('is-scrolled', y > 30);
+  waBtn.classList.toggle('is-visible', y > innerHeight * .7);
+};
+addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+/* ================= Lenis + GSAP ================= */
+gsap.registerPlugin(ScrollTrigger);
+let lenis = null;
+if (!RM) {
+  lenis = new Lenis({ lerp: .1, smoothWheel: true });
+  lenis.on('scroll', ScrollTrigger.update);
+  gsap.ticker.add(t => lenis.raf(t * 1000));
+  gsap.ticker.lagSmoothing(0);
+}
+$$('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
+  const id = a.getAttribute('href'); const el = id.length > 1 && $(id); if (!el) return;
+  e.preventDefault(); lenis ? lenis.scrollTo(el, { offset: id === '#hero' ? 0 : -70, duration: 1.4 }) : el.scrollIntoView();
+}));
+window.__site = { lenis, globe, drapeau };
+// recalcul des hauteurs une fois les polices et les images chargées
+const recalcul = () => { if (lenis) lenis.resize(); ScrollTrigger.refresh(); };
+document.fonts.ready.then(recalcul);
+addEventListener('load', recalcul);
+
+/* ================= Entrée « lever des couleurs » ================= */
+const finIntro = () => { window.__introDoneAt = performance.now(); };
+const intro = () => {
+  document.body.classList.remove('js-intro');
+  if (RM) { finIntro(); return; }
+  const mob = innerWidth <= 820;
+  const tl = window.__introTl = gsap.timeline({ defaults: { ease: 'expo.out' }, onComplete: finIntro });
+  // 0,0 s — les points se rassemblent en sphère, les liens se tracent
+  tl.to(globe, { p: 1, duration: 1.7, ease: 'power3.inOut' }, 0)
+    .to(globe, { lignes: 1, duration: 1.1, ease: 'power2.out' }, .55)
+    .add(() => { globe.extra = .05; }, .2)
+  // 0,5 s — la pile de livres monte et se pose
+    .fromTo('#pile', { yPercent: 70, rotate: 7, opacity: 0 }, { yPercent: 0, rotate: 0, opacity: 1, duration: 1.05, ease: 'back.out(1.25)' }, .45)
+    .fromTo('.pile__ombre', { scaleX: .3, opacity: 0 }, { scaleX: 1, opacity: 1, duration: .9 }, .7)
+  // 1,0 s — le mât se plante, le drapeau monte et se déploie
+    .fromTo('#mat', { scaleY: 0, transformOrigin: '50% 100%' }, { scaleY: 1, duration: .55, ease: 'power3.out' }, .95)
+    .to(drapeau, { y: 0, duration: 1.05, ease: 'power2.inOut' }, 1.2)
+    .to(drapeau, { sx: 1, duration: .9, ease: 'back.out(1.6)' }, 1.55)
+    .fromTo(drapeau, { amp: 2.4 }, { amp: 1, duration: 1.4, ease: 'power2.out' }, 1.55)
+  // 1,5 s — le titre monte ligne par ligne
+    .from('.hero__titre .ligne > span', { yPercent: 110, rotate: 3, duration: 1.1, stagger: .12 }, 1.45)
+    .from('.hero__texte .pastille', { y: 14, opacity: 0, duration: .8 }, 1.4)
+    .from(['.hero__sous', '.hero__actions', '.puces'], { y: 22, opacity: 0, duration: .9, stagger: .1 }, 2.0)
+  // 2,2 s — navigation et objets des coins
+    .from('#nav', { yPercent: -100, opacity: 0, duration: .9 }, 2.15)
+    .from('.objet--crayon', { x: mob ? 120 : -160, y: 40, rotate: mob ? -10 : -50, opacity: 0, duration: 1.2 }, 2.1)
+    .from('.objet--trombone', { y: -60, rotate: 90, opacity: 0, duration: 1.1 }, 2.25)
+    .from('.objet--gomme', { x: 120, rotate: 30, opacity: 0, duration: 1.1 }, 2.2)
+    .from('.objet--regle', { x: 220, opacity: 0, duration: 1.2 }, 2.15)
+  // 2,6 s — le filet vertical se trace
+    .from('.defiler__ligne', { scaleY: 0, duration: 1, ease: 'power3.inOut' }, 2.5)
+    .from('.defiler span', { opacity: 0, duration: .6 }, 2.9);
+  // un clic accélère l'entrée
+  addEventListener('pointerdown', () => { if (tl.isActive()) tl.timeScale(3); }, { once: true });
+};
+
+/* ================= Parallaxe du hero au scroll ================= */
+const parallaxe = () => {
+  if (RM) return;
+  const st = { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: .6 };
+  gsap.to('.objet--crayon', { x: -120, y: 80, rotate: '-=14', scrollTrigger: st });
+  gsap.to('.objet--trombone', { y: -120, rotate: '+=40', scrollTrigger: st });
+  gsap.to('.objet--gomme', { x: 90, y: -60, scrollTrigger: st });
+  gsap.to('.objet--regle', { x: 160, y: 40, scrollTrigger: st });
+  gsap.to('.hero__art', { y: -70, scrollTrigger: st });
+  gsap.to('.globe', { yPercent: -62, scale: .9, scrollTrigger: st });
+  ScrollTrigger.create({ ...st, onUpdate: s => { globe.extra = Math.min(.04, Math.abs(s.getVelocity()) / 60000); } });
+};
+
+/* ================= Animations des sections ================= */
+const compter = (el, dec = 0) => {
+  const fin = parseFloat(el.dataset.compte ?? el.dataset.note), o = { v: 0 };
+  el.textContent = dec ? nb(0, dec) : '0';
+  return gsap.to(o, { v: fin, duration: 1.8, ease: 'power2.out', onUpdate: () => { el.textContent = dec ? nb(o.v, dec) : Math.round(o.v); } });
+};
+const animSections = () => {
+  const toutes = $$('.anim');
+  if (RM) { toutes.forEach(el => el.classList.add('is-in')); return; }
+  const quand = (el, fn, start = 'top 82%') => ScrollTrigger.create({ trigger: el, start, once: true, onEnter: fn });
+
+  // titres de section : lignes qui montent derrière un masque
+  $$('main .h2').forEach(h => gsap.from($$('.ligne > span', h), { yPercent: 112, rotate: 2.5, duration: 1.1, ease: 'expo.out', stagger: .1, scrollTrigger: { trigger: h, start: 'top 88%' } }));
+  $$('.kicker').forEach(k => { if (!k.closest('.hero')) gsap.from(k, { y: 12, opacity: 0, duration: .8, ease: 'expo.out', scrollTrigger: { trigger: k, start: 'top 90%' } }); });
+
+  // apparitions génériques
+  gsap.set('[data-rev]', { y: 44, opacity: 0 });
+  ScrollTrigger.batch('[data-rev]', { start: 'top 90%', once: true, onEnter: b => gsap.to(b, { y: 0, opacity: 1, duration: 1.1, ease: 'expo.out', stagger: .09, clearProps: 'transform,opacity' }) });
+
+  // animations CSS (cartes, bento) lancées à l'arrivée à l'écran
+  toutes.forEach(el => quand(el, () => el.classList.add('is-in')));
+
+  // témoignage : les mots se colorent au fil du scroll
+  gsap.fromTo('.temoin .mot', { color: '#CDCDC8' }, { color: '#111111', stagger: .08, ease: 'none', scrollTrigger: { trigger: '.temoin blockquote', start: 'top 78%', end: 'bottom 48%', scrub: true } });
+  gsap.from('.temoin .etoiles svg', { scale: 0, rotate: -40, duration: .7, ease: 'back.out(2.5)', stagger: .08, scrollTrigger: { trigger: '.temoin', start: 'top 75%' } });
+
+  // compteurs
+  $$('#reponse [data-compte], #chiffres [data-compte]').forEach(el => quand(el, () => compter(el), 'top 90%'));
+
+  // cycles : photo qui se dévoile, carte qui flotte, contenu de la carte
+  $$('.cycle').forEach(c => {
+    const media = $('.cycle__media', c), photo = $('.cycle__photo', c), img = $('img', c), carte = $('.cycle__carte', c);
+    gsap.fromTo(photo, { clipPath: 'inset(14% 12% 14% 12% round 34px)' }, { clipPath: 'inset(0% 0% 0% 0% round 34px)', ease: 'none', scrollTrigger: { trigger: media, start: 'top 95%', end: 'top 30%', scrub: .5 } });
+    gsap.fromTo(img, { scale: 1.3 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: media, start: 'top bottom', end: 'bottom top', scrub: .5 } });
+    if (innerWidth > 820) gsap.fromTo(carte, { y: 90 }, { y: -30, ease: 'none', scrollTrigger: { trigger: media, start: 'top bottom', end: 'bottom top', scrub: .7 } });
+    const lignes = $$('.horaire, .note, .moyenne, .resultat', carte);
+    gsap.set(lignes, { x: 24, opacity: 0 });
+    quand(carte, () => {
+      gsap.to(lignes, { x: 0, opacity: 1, duration: .7, ease: 'expo.out', stagger: .08 });
+      $$('.note__barre i', carte).forEach((b, i) => gsap.from(b, { scaleX: 0, duration: 1.2, ease: 'expo.out', delay: .2 + i * .08 }));
+      $$('[data-note]', carte).forEach(n => compter(n, 1));
+      $$('[data-compte]', carte).forEach(n => compter(n));
+      $$('.anneau__arc', carte).forEach(a => gsap.from(a, { attr: { 'stroke-dashoffset': a.dataset.c }, duration: 1.8, ease: 'power2.out' }));
+    }, 'top 85%');
+  });
+
+  // classes : cartes en cascade, jauges qui se remplissent
+  const cartesClasses = $$('.classe');
+  gsap.set(cartesClasses, { y: 40, opacity: 0 });
+  quand('#grille-classes', () => {
+    gsap.to(cartesClasses, { y: 0, opacity: 1, duration: .9, ease: 'expo.out', stagger: .05, clearProps: 'transform,opacity' });
+    gsap.from('.jauge i', { scaleX: 0, duration: 1.4, ease: 'expo.out', stagger: .05, delay: .25 });
+  }, 'top 85%');
+
+  // galerie : photos qui se dévoilent depuis le bas
+  gsap.set('.ph', { clipPath: 'inset(100% 0% 0% 0% round 26px)' });
+  ScrollTrigger.batch('.ph', { start: 'top 92%', once: true, onEnter: b => {
+    gsap.to(b, { clipPath: 'inset(0% 0% 0% 0% round 26px)', duration: 1.2, ease: 'expo.inOut', stagger: .08, clearProps: 'clipPath' });
+    gsap.from(b.map(x => $('img', x)), { scale: 1.25, duration: 1.6, ease: 'expo.out', stagger: .08 });
+  } });
+
+  // inscription : la ligne des étapes se trace, les numéros s'allument
+  const etapes = $$('.etape');
+  gsap.fromTo('.etapes__ligne i', { scaleY: 0 }, { scaleY: 1, ease: 'none', scrollTrigger: { trigger: '.etapes', start: 'top 70%', end: 'bottom 55%', scrub: .4,
+    onUpdate: s => etapes.forEach((e, i) => e.classList.toggle('is-on', s.progress >= i / etapes.length + .02)) } });
+  gsap.from(etapes, { x: -20, opacity: 0, duration: .9, ease: 'expo.out', stagger: .1, scrollTrigger: { trigger: '.etapes', start: 'top 80%' } });
+
+  // CTA final : photos qui flottent à des vitesses différentes
+  $$('.flotte').forEach((f, i) => gsap.fromTo(f, { y: 80 + i * 30, rotate: i % 2 ? 14 : -14 }, { y: -60 - i * 20, rotate: 0, ease: 'none', scrollTrigger: { trigger: '#final', start: 'top bottom', end: 'bottom top', scrub: .6 } }));
+
+  // footer : le nom monte lettre par lettre
+  gsap.from('.pied__mot span', { yPercent: 105, duration: 1.1, ease: 'expo.out', stagger: .045, scrollTrigger: { trigger: '.pied__mot', start: 'top 95%' } });
+};
+
+const go = () => { window.__introStartAt = performance.now(); intro(); parallaxe(); animSections(); };
+Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 900))]).then(go);
+// pour les captures : fige l'entrée sur sa fin
+window.__finIntro = () => { if (window.__introTl) window.__introTl.progress(1); };
+})();
+</script>
+</body>
+</html>
